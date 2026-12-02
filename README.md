@@ -19,7 +19,7 @@ Each example runs under raylib's name without its category prefix:
 `core_basic_window` becomes `basic-window`. The source is in `Sources/<Category>/<Name>/`.
 
 raylib-swift's [requirements](https://github.com/tonytins/raylib-swift#requirements)
-apply: Swift 6.0 or later, and on Linux the X11 and GL development headers.
+apply: Swift 6.1 or later, and on Linux the X11 and GL development headers.
 
 ## Examples
 
@@ -59,7 +59,7 @@ with an example that shows each one.
 | C | Swift | Example |
 | --- | --- | --- |
 | `KEY_SPACE`, `RAYWHITE` | `.space`, `.rayWhite` in a call; `KeyboardKey.space` elsewhere | `input-keys` |
-| `camera.projection = CAMERA_PERSPECTIVE` | `Int32(CameraProjection.perspective.rawValue)`: struct fields that hold an enum are plain C `int`s | `3d-camera-mode` |
+| `camera.projection = CAMERA_PERSPECTIVE` | `camera.projection = .perspective`: raylib-swift types the struct fields that hold an enum | `3d-camera-mode` |
 | An `int` used where a `float` is expected | `Float(screenWidth)`: Swift never converts between number types on its own | `2d-camera`, `collision-area` |
 | `GetScreenWidth()/2 - MeasureText(...)` | `Int(GetScreenWidth())/2 - MeasureText(...)`: `GetScreenWidth()` returns `Int32`, and one call can't mix `Int32` and `Int` | `collision-area` |
 | `if (count%2)` | `if count%2 != 0`: an `int` isn't a boolean | `bouncing-ball`, `colors-palette` |
@@ -68,7 +68,7 @@ with an example that shows each one.
 | `char name[10]` with a `'\0'` terminator | `var name = ""`: a Swift `String` passes to raylib as a C string | `input-box` |
 | `typedef enum` with `switch` and `break` | A Swift `enum` and an exhaustive `switch`, with no `break` or `default` | `basic-screen-manager` |
 | `color.a -= 4` on an `unsigned char` | `color.a &-= 4` where it may go below zero: C wraps, and Swift stops the program | `simple-particles` |
-| `DEG2RAD` | Not imported: it's a macro built from another macro. `let DEG2RAD = PI/180.0` | `simple-particles` |
+| `cosf(angle*DEG2RAD)` | `cos(angle*DEG2RAD)`, with `import Foundation` for `cos` and `sin`; raylib-swift defines `DEG2RAD` | `simple-particles` |
 | A pointer into a `calloc`'d array | A Swift array, and an index (or `nil`) in place of the pointer | `simple-particles` |
 | `UpdateCamera(&camera, mode)` | The same: pass a `var` with `&` where raylib takes a pointer | `3d-camera-free` |
 

@@ -31,7 +31,7 @@ camera.position = Vector3(x: 10.0, y: 10.0, z: 10.0)  // Camera position
 camera.target = Vector3(x: 0.0, y: 0.0, z: 0.0)  // Camera looking at point
 camera.up = Vector3(x: 0.0, y: 1.0, z: 0.0)  // Camera up vector (rotation towards target)
 camera.fovy = 45.0  // Camera field-of-view Y
-camera.projection = Int32(CameraProjection.perspective.rawValue)  // Camera projection type
+camera.projection = .perspective  // Camera projection type
 
 var cubePosition = Vector3(x: 0.0, y: 1.0, z: 0.0)
 var cubeSize = Vector3(x: 2.0, y: 2.0, z: 2.0)

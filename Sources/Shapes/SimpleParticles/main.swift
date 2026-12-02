@@ -24,10 +24,6 @@ import Raylib
 
 let MAX_PARTICLES = 3000  // Max number of particles
 
-// raylib's DEG2RAD is a macro built from another macro (PI/180.0f). Swift only imports
-// macros that are plain values, so it's defined here from PI, which does come through.
-let DEG2RAD = PI/180.0
-
 //----------------------------------------------------------------------------------
 // Types and Structures Definition
 //----------------------------------------------------------------------------------
