@@ -100,6 +100,19 @@ let examples: [(name: String, path: String)] = [
     ("particles-blending", "Sources/Textures/ParticlesBlending"),
     ("raw-data", "Sources/Textures/RawData"),
     ("polygon-drawing", "Sources/Textures/PolygonDrawing"),
+    ("cellular-automata", "Sources/Textures/CellularAutomata"),
+    ("clipboard-image", "Sources/Textures/ClipboardImage"),
+    ("fog-of-war", "Sources/Textures/FogOfWar"),
+    ("framebuffer-rendering", "Sources/Textures/FramebufferRendering"),
+    ("gif-player", "Sources/Textures/GifPlayer"),
+    ("magnifying-glass", "Sources/Textures/MagnifyingGlass"),
+    ("mouse-painting", "Sources/Textures/MousePainting"),
+    ("screen-buffer", "Sources/Textures/ScreenBuffer"),
+    ("sprite-button", "Sources/Textures/SpriteButton"),
+    ("sprite-explosion", "Sources/Textures/SpriteExplosion"),
+    ("sprite-stacking", "Sources/Textures/SpriteStacking"),
+    ("textured-curve", "Sources/Textures/TexturedCurve"),
+    ("tiled-drawing", "Sources/Textures/TiledDrawing"),
 ]
 
 // A target's module name comes from its name, with characters a Swift identifier can't hold
@@ -110,6 +123,13 @@ let examples: [(name: String, path: String)] = [
 // Examples that load files keep them in a resources folder next to main.swift, copied as is
 // into the example's bundle and found with Bundle.module. See "Resources" in the README.
 let examplesWithResources: Set<String> = [
+    "Sources/Textures/TiledDrawing",
+    "Sources/Textures/TexturedCurve",
+    "Sources/Textures/SpriteStacking",
+    "Sources/Textures/SpriteExplosion",
+    "Sources/Textures/SpriteButton",
+    "Sources/Textures/MagnifyingGlass",
+    "Sources/Textures/GifPlayer",
     "Sources/Text/FontLoading",
     "Sources/Text/FontSpritefont",
     "Sources/Text/SpriteFonts",

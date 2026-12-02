@@ -23,6 +23,12 @@ one keeps its prefix: `textures_logo_raylib` is `textures-logo-raylib`, next to 
 raylib-swift's [requirements](https://github.com/tonytins/raylib-swift#requirements)
 apply: Swift 6.1 or later, and on Linux the X11 and GL development headers.
 
+A few examples depend on the platform or write files:
+
+- `clipboard-image` pastes images on Windows and on Linux under X11. On macOS raylib
+  doesn't support clipboard images yet, so pasting logs a warning and nothing appears.
+- `mouse-painting` saves `my_amazing_texture_painting.png` into the directory you run it from.
+
 ## Examples
 
 | Category | Example | raylib original |
@@ -120,6 +126,19 @@ apply: Swift 6.1 or later, and on Linux the X11 and GL development headers.
 | Textures | `particles-blending` | [`textures_particles_blending.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_particles_blending.c) |
 | Textures | `raw-data` | [`textures_raw_data.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_raw_data.c) |
 | Textures | `polygon-drawing` | [`textures_polygon_drawing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_polygon_drawing.c) |
+| Textures | `cellular-automata` | [`textures_cellular_automata.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_cellular_automata.c) |
+| Textures | `clipboard-image` | [`textures_clipboard_image.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_clipboard_image.c) |
+| Textures | `fog-of-war` | [`textures_fog_of_war.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_fog_of_war.c) |
+| Textures | `framebuffer-rendering` | [`textures_framebuffer_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_framebuffer_rendering.c) |
+| Textures | `gif-player` | [`textures_gif_player.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_gif_player.c) |
+| Textures | `magnifying-glass` | [`textures_magnifying_glass.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_magnifying_glass.c) |
+| Textures | `mouse-painting` | [`textures_mouse_painting.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_mouse_painting.c) |
+| Textures | `screen-buffer` | [`textures_screen_buffer.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_screen_buffer.c) |
+| Textures | `sprite-button` | [`textures_sprite_button.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_sprite_button.c) |
+| Textures | `sprite-explosion` | [`textures_sprite_explosion.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_sprite_explosion.c) |
+| Textures | `sprite-stacking` | [`textures_sprite_stacking.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_sprite_stacking.c) |
+| Textures | `textured-curve` | [`textures_textured_curve.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_textured_curve.c) |
+| Textures | `tiled-drawing` | [`textures_tiled_drawing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_tiled_drawing.c) |
 
 ## How Swift differs from raylib's C
 
@@ -161,7 +180,7 @@ with an example that shows each one.
 | `#define GLSL_VERSION 330` on desktop, `100` elsewhere | `let GLSL_VERSION = 330`: raylib-swift builds for desktop only, so only the `glsl330` shaders are copied | `font-sdf`, `3d-drawing` |
 | `switch` cases that fall through | `fallthrough` at the end of each case that should | `unicode-ranges` |
 | `IsKeyPressed(KEY_ZERO)` | `IsKeyPressed(KeyboardKey.zero)`: a bare `.zero` could also be `Int32.zero` for raylib's C version | `unicode-ranges` |
-| A pointer into a `calloc`'d array | A Swift array, and an index (or `nil`) in place of the pointer | `simple-particles` |
+| A pointer into a `calloc`'d array | A Swift array, and an index (or `nil`) in place of the pointer | `simple-particles`, `fog-of-war`, `screen-buffer` |
 | `UpdateCamera(&camera, mode)` | The same: pass a `var` with `&` where raylib takes a pointer | `3d-camera-free` |
 | `Color *pixels = (Color *)MemAlloc(...)` | `MemAlloc(...)`, then `bindMemory(to: Color.self, capacity:)` to write the pixels as `Color`s; `Image(data:...)` takes the raw pointer | `raw-data` |
 | `(NPatchInfo){ source, 0, 0, 0, 0, NPATCH_NINE_PATCH }` | `NPatchInfo(source: ..., left: 0, top: 0, right: 0, bottom: 0, layout: .ninePatch)`, with every field labeled | `npatch-drawing` |
@@ -169,6 +188,10 @@ with an example that shows each one.
 | `i = MAX_PARTICLES` to leave a `for` loop | `break` | `particles-blending` |
 | `texture.width` in an `int` expression | `Int(texture.width)` or `Float(texture.width)`: a texture's size is `Int32`, and mixing it with `Int` or `Float` doesn't compile | `srcrec-dstrec`, `background-scrolling` |
 | `float *kernel` with a separate size | `inout [Float]`, called with `&kernel` | `image-kernel` |
+| A `Vector2 *` that points at whichever of several globals is selected | An enum naming the selected one, and a function that changes it | `textured-curve` |
+| `int frames; LoadImageAnim(path, &frames)` | `var frames: Int32 = 0`: a C `int *` takes a pointer to an `Int32` | `gif-player` |
+| `(unsigned char *)image.data + offset` | `image.data + offset`: the raw pointer adds a byte offset directly | `gif-player` |
+| `MatrixPerspective(fovy*DEG2RAD, aspect, near, far)` | `Double(...)` around each argument: raymath takes `double` there, not `float` | `framebuffer-rendering` |
 
 ## Resources
 
@@ -199,9 +222,9 @@ licenses, redistributed as raylib does.
 
 Some textures are less clear-cut: raylib's table lists `cat.png`, `parrots.png` and
 `ninepatch_button.png` with an unknown license, `scarfy.png` and `fudesumi.png` as
-CC-BY-NC (no commercial use), and doesn't list `fudesumi.raw` at all. They're copied so the
-examples run as raylib ships them, and each one's `LICENSE.md` flags them under **Check
-before reusing**. Don't reuse them in your own work without checking their source.
+CC-BY-NC (no commercial use), and doesn't list `fudesumi.raw`, `scarfy_run.gif`, `booth.png`,
+`road.png` or `patterns.png` at all. They're copied so the examples run as raylib ships
+them, and each one's `LICENSE.md` flags them under **Check before reusing**. Don't reuse them in your own work without checking their source.
 
 ## Adding an example
 
