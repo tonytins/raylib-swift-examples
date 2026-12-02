@@ -139,6 +139,25 @@ A few examples depend on the platform or write files:
 | Textures | `sprite-stacking` | [`textures_sprite_stacking.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_sprite_stacking.c) |
 | Textures | `textured-curve` | [`textures_textured_curve.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_textured_curve.c) |
 | Textures | `tiled-drawing` | [`textures_tiled_drawing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_tiled_drawing.c) |
+| Models | `basic-voxel` | [`models_basic_voxel.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_basic_voxel.c) |
+| Models | `billboard-rendering` | [`models_billboard_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_billboard_rendering.c) |
+| Models | `box-collisions` | [`models_box_collisions.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_box_collisions.c) |
+| Models | `cubicmap-rendering` | [`models_cubicmap_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_cubicmap_rendering.c) |
+| Models | `directional-billboard` | [`models_directional_billboard.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_directional_billboard.c) |
+| Models | `first-person-maze` | [`models_first_person_maze.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_first_person_maze.c) |
+| Models | `geometric-shapes` | [`models_geometric_shapes.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_geometric_shapes.c) |
+| Models | `heightmap-rendering` | [`models_heightmap_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_heightmap_rendering.c) |
+| Models | `loading` | [`models_loading.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_loading.c) |
+| Models | `loading-gltf` | [`models_loading_gltf.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_loading_gltf.c) |
+| Models | `loading-iqm` | [`models_loading_iqm.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_loading_iqm.c) |
+| Models | `loading-m3d` | [`models_loading_m3d.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_loading_m3d.c) |
+| Models | `mesh-generation` | [`models_mesh_generation.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_mesh_generation.c) |
+| Models | `mesh-picking` | [`models_mesh_picking.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_mesh_picking.c) |
+| Models | `orthographic-projection` | [`models_orthographic_projection.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_orthographic_projection.c) |
+| Models | `rotating-cube` | [`models_rotating_cube.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_rotating_cube.c) |
+| Models | `tesseract-view` | [`models_tesseract_view.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_tesseract_view.c) |
+| Models | `waving-cubes` | [`models_waving_cubes.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_waving_cubes.c) |
+| Models | `yaw-pitch-roll` | [`models_yaw_pitch_roll.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_yaw_pitch_roll.c) |
 
 ## How Swift differs from raylib's C
 
@@ -189,9 +208,16 @@ with an example that shows each one.
 | `texture.width` in an `int` expression | `Int(texture.width)` or `Float(texture.width)`: a texture's size is `Int32`, and mixing it with `Int` or `Float` doesn't compile | `srcrec-dstrec`, `background-scrolling` |
 | `float *kernel` with a separate size | `inout [Float]`, called with `&kernel` | `image-kernel` |
 | A `Vector2 *` that points at whichever of several globals is selected | An enum naming the selected one, and a function that changes it | `textured-curve` |
-| `int frames; LoadImageAnim(path, &frames)` | `var frames: Int32 = 0`: a C `int *` takes a pointer to an `Int32` | `gif-player` |
+| `int frames; LoadImageAnim(path, &frames)` | `var frames: Int32 = 0`: a C `int *` takes a pointer to an `Int32` | `gif-player`, `loading-gltf` |
 | `(unsigned char *)image.data + offset` | `image.data + offset`: the raw pointer adds a byte offset directly | `gif-player` |
 | `MatrixPerspective(fovy*DEG2RAD, aspect, near, far)` | `Double(...)` around each argument: raymath takes `double` there, not `float` | `framebuffer-rendering` |
+| `model.materials[0].maps[MATERIAL_MAP_DIFFUSE]` | The same, with `let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)` at the top: the C name is a macro for another constant, which Swift can't see | `loading`, `mesh-generation` |
+| `GetMouseRay(position, camera)` | `GetScreenToWorldRay(position, camera)`: `GetMouseRay` is a macro for it, kept for older code | `basic-voxel` |
+| `TextFormat("%s", anim.name)` on a `char name[32]` | `AnimationName(anim)`, a small helper that reads the bytes up to the first zero: Swift imports a fixed-size C array as a tuple | `loading-gltf`, `loading-iqm` |
+| `mesh.vertices = (float *)MemAlloc(...)` | Still `MemAlloc()`, bound to `Float`: raylib frees mesh data itself in `UnloadModel()`, so it can't be a Swift array | `mesh-generation` |
+| `#define FLT_MAX ...` | `Float.greatestFiniteMagnitude` | `mesh-picking` |
+| `(a == b) + (c == d)`, adding comparisons as ints | Count them: `[a == b, c == d].filter { $0 }.count`. A Swift `Bool` isn't a number | `tesseract-view` |
+| `bool voxels[N][N][N]` | Nested arrays, `Array(repeating: Array(repeating: Array(repeating: false, count: N), count: N), count: N)` | `basic-voxel` |
 
 ## Resources
 
@@ -220,11 +246,17 @@ repository's zlib license: each `resources` folder has a `LICENSE.md` with the r
 raylib's own license table for those files. Some are freeware fonts rather than open
 licenses, redistributed as raylib does.
 
-Some textures are less clear-cut: raylib's table lists `cat.png`, `parrots.png` and
-`ninepatch_button.png` with an unknown license, `scarfy.png` and `fudesumi.png` as
-CC-BY-NC (no commercial use), and doesn't list `fudesumi.raw`, `scarfy_run.gif`, `booth.png`,
-`road.png` or `patterns.png` at all. They're copied so the examples run as raylib ships
-them, and each one's `LICENSE.md` flags them under **Check before reusing**. Don't reuse them in your own work without checking their source.
+Some files are less clear-cut, going by raylib's license tables:
+
+- **Unknown license:** `cat.png`, `parrots.png`, `ninepatch_button.png` (textures)
+- **CC-BY-NC, no commercial use:** `scarfy.png`, `fudesumi.png` (textures); the castle and
+  turret models and their textures (models)
+- **Not listed at all:** `fudesumi.raw`, `scarfy_run.gif`, `booth.png`, `road.png`,
+  `patterns.png` (textures); `skillbot.png`, `cesium_man.m3d` (models)
+
+They're copied so the examples run as raylib ships them, and each example's `LICENSE.md`
+flags them under **Check before reusing**. Don't reuse them in your own work without
+checking their source.
 
 ## Adding an example
 
