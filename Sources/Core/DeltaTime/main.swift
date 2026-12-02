@@ -18,8 +18,6 @@
 *
 ********************************************************************************************/
 
-// Foundation for String(format:), which stands in for raylib's TextFormat.
-import Foundation
 import Raylib
 
 // Initialization
@@ -86,14 +84,13 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 
         // Draw the help text
         // Determine what help text to show depending on the current FPS target
-        // TextFormat is a C variadic function, which Swift can't call; string
-        // interpolation covers plain %i. Swift checks that fpsText is set before use.
+        // String interpolation covers plain %i. Swift checks that fpsText is set before use.
         let fpsText: String
         if currentFps <= 0 { fpsText = "FPS: unlimited (\(GetFPS()))" }
         else { fpsText = "FPS: \(GetFPS()) (target: \(currentFps))" }
         DrawText(fpsText, 10, 10, 20, .darkGray)
-        // String(format:) keeps printf's formatting for anything interpolation can't do.
-        DrawText(String(format: "Frame time: %02.02f ms", GetFrameTime()), 10, 30, 20, .darkGray)
+        // raylib-swift's TextFormat keeps printf's formatting for what interpolation can't do.
+        DrawText(TextFormat("Frame time: %02.02f ms", GetFrameTime()), 10, 30, 20, .darkGray)
         DrawText("Use the scroll wheel to change the fps limit, r to reset", 10, 50, 20, .darkGray)
 
         // Draw the text above the circles

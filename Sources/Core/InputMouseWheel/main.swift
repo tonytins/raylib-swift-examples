@@ -16,8 +16,6 @@
 *
 ********************************************************************************************/
 
-// Foundation for String(format:), which stands in for raylib's TextFormat.
-import Foundation
 import Raylib
 
 // Initialization
@@ -51,7 +49,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 
         DrawText("Use mouse wheel to move the cube up and down!", 10, 10, 20, .gray)
         // %i reads a 32-bit C int, and Swift's Int is 64-bit, so pass an Int32.
-        DrawText(String(format: "Box position Y: %03i", Int32(boxPositionY)), 10, 40, 20, .lightGray)
+        DrawText(TextFormat("Box position Y: %03i", Int32(boxPositionY)), 10, 40, 20, .lightGray)
 
     EndDrawing()
     //----------------------------------------------------------------------------------
