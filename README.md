@@ -40,12 +40,31 @@ apply: Swift 6.1 or later, and on Linux the X11 and GL development headers.
 | Core | `scissor-test` | [`core_scissor_test.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_scissor_test.c) |
 | Core | `window-flags` | [`core_window_flags.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_window_flags.c) |
 | Core | `world-screen` | [`core_world_screen.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_world_screen.c) |
+| Core | `window-should-close` | [`core_window_should_close.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_window_should_close.c) |
+| Core | `window-letterbox` | [`core_window_letterbox.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_window_letterbox.c) |
+| Core | `smooth-pixelperfect` | [`core_smooth_pixelperfect.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_smooth_pixelperfect.c) |
+| Core | `input-gestures` | [`core_input_gestures.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_input_gestures.c) |
+| Core | `2d-camera-mouse-zoom` | [`core_2d_camera_mouse_zoom.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_2d_camera_mouse_zoom.c) |
+| Core | `2d-camera-split-screen` | [`core_2d_camera_split_screen.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_2d_camera_split_screen.c) |
+| Core | `3d-camera-split-screen` | [`core_3d_camera_split_screen.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_3d_camera_split_screen.c) |
+| Core | `custom-frame-control` | [`core_custom_frame_control.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_custom_frame_control.c) |
+| Core | `drop-files` | [`core_drop_files.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_drop_files.c) |
 | Shapes | `basic-shapes` | [`shapes_basic_shapes.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_basic_shapes.c) |
 | Shapes | `bouncing-ball` | [`shapes_bouncing_ball.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_bouncing_ball.c) |
 | Shapes | `colors-palette` | [`shapes_colors_palette.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_colors_palette.c) |
 | Shapes | `collision-area` | [`shapes_collision_area.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_collision_area.c) |
 | Shapes | `logo-raylib` | [`shapes_logo_raylib.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_logo_raylib.c) |
 | Shapes | `simple-particles` | [`shapes_simple_particles.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_simple_particles.c) |
+| Shapes | `lines-bezier` | [`shapes_lines_bezier.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_lines_bezier.c) |
+| Shapes | `dashed-line` | [`shapes_dashed_line.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_dashed_line.c) |
+| Shapes | `mouse-trail` | [`shapes_mouse_trail.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_mouse_trail.c) |
+| Shapes | `rectangle-scaling` | [`shapes_rectangle_scaling.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_rectangle_scaling.c) |
+| Shapes | `math-angle-rotation` | [`shapes_math_angle_rotation.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_math_angle_rotation.c) |
+| Shapes | `following-eyes` | [`shapes_following_eyes.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_following_eyes.c) |
+| Shapes | `vector-angle` | [`shapes_vector_angle.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_vector_angle.c) |
+| Shapes | `ellipse-collision` | [`shapes_ellipse_collision.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_ellipse_collision.c) |
+| Shapes | `lines-drawing` | [`shapes_lines_drawing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_lines_drawing.c) |
+| Shapes | `starfield-effect` | [`shapes_starfield_effect.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_starfield_effect.c) |
 | Text | `format-text` | [`text_format_text.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_format_text.c) |
 | Text | `input-box` | [`text_input_box.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_input_box.c) |
 | Text | `writing-anim` | [`text_writing_anim.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_writing_anim.c) |
@@ -69,6 +88,12 @@ with an example that shows each one.
 | `typedef enum` with `switch` and `break` | A Swift `enum` and an exhaustive `switch`, with no `break` or `default` | `basic-screen-manager` |
 | `color.a -= 4` on an `unsigned char` | `color.a &-= 4` where it may go below zero: C wraps, and Swift stops the program | `simple-particles` |
 | `cosf(angle*DEG2RAD)` | `cos(angle*DEG2RAD)`, with `import Foundation` for `cos` and `sin`; raylib-swift defines `DEG2RAD` | `simple-particles` |
+| `MIN(a, b)`, a macro | `min(a, b)` from the standard library | `window-letterbox` |
+| `sizeof(colors)/sizeof(Color)` | `colors.count` | `dashed-line`, `math-angle-rotation` |
+| `for (float x = -n; x <= n; x += step)` | `for x in stride(from: -n, through: n, by: step)` | `3d-camera-split-screen` |
+| `float dx = 0, dy = 0;` | `var dx: Float = 0, dy: Float = 0`: in Swift the type covers only the first name, and the rest would be `Double` | `following-eyes` |
+| `int currentGesture = GetGestureDetected()` | `Gesture(rawValue: UInt32(GetGestureDetected()))`: `Gesture` is a set of flags, and `GetGestureDetected()` still returns a C `int` | `input-gestures` |
+| `TextCopy(filePaths[i], droppedFiles.paths[i])` | `String(cString: droppedFiles.paths[i]!)`, copied before `UnloadDroppedFiles` frees it | `drop-files` |
 | A pointer into a `calloc`'d array | A Swift array, and an index (or `nil`) in place of the pointer | `simple-particles` |
 | `UpdateCamera(&camera, mode)` | The same: pass a `var` with `&` where raylib takes a pointer | `3d-camera-free` |
 
