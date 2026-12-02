@@ -4,6 +4,7 @@ import PackageDescription
 
 // raylib's examples, ported to raylib-swift. Each one is an executable named after
 // raylib's example without its category prefix (core_basic_window becomes basic-window),
+// keeping the prefix only where two categories share a name (textures-logo-raylib),
 // with its source under Sources/<Category>/<Name>.
 let examples: [(name: String, path: String)] = [
     ("basic-window", "Sources/Core/BasicWindow"),
@@ -80,6 +81,25 @@ let examples: [(name: String, path: String)] = [
     ("unicode-ranges", "Sources/Text/UnicodeRanges"),
     ("unicode-emojis", "Sources/Text/UnicodeEmojis"),
     ("3d-drawing", "Sources/Text/3DDrawing"),
+    ("textures-logo-raylib", "Sources/Textures/LogoRaylib"),
+    ("image-loading", "Sources/Textures/ImageLoading"),
+    ("image-rotate", "Sources/Textures/ImageRotate"),
+    ("to-image", "Sources/Textures/ToImage"),
+    ("srcrec-dstrec", "Sources/Textures/SrcrecDstrec"),
+    ("sprite-animation", "Sources/Textures/SpriteAnimation"),
+    ("background-scrolling", "Sources/Textures/BackgroundScrolling"),
+    ("blend-modes", "Sources/Textures/BlendModes"),
+    ("bunnymark", "Sources/Textures/Bunnymark"),
+    ("image-drawing", "Sources/Textures/ImageDrawing"),
+    ("image-generation", "Sources/Textures/ImageGeneration"),
+    ("image-channel", "Sources/Textures/ImageChannel"),
+    ("image-text", "Sources/Textures/ImageText"),
+    ("image-processing", "Sources/Textures/ImageProcessing"),
+    ("image-kernel", "Sources/Textures/ImageKernel"),
+    ("npatch-drawing", "Sources/Textures/NpatchDrawing"),
+    ("particles-blending", "Sources/Textures/ParticlesBlending"),
+    ("raw-data", "Sources/Textures/RawData"),
+    ("polygon-drawing", "Sources/Textures/PolygonDrawing"),
 ]
 
 // A target's module name comes from its name, with characters a Swift identifier can't hold
@@ -99,6 +119,24 @@ let examplesWithResources: Set<String> = [
     "Sources/Text/UnicodeRanges",
     "Sources/Text/UnicodeEmojis",
     "Sources/Text/3DDrawing",
+    "Sources/Textures/LogoRaylib",
+    "Sources/Textures/ImageLoading",
+    "Sources/Textures/ImageRotate",
+    "Sources/Textures/ToImage",
+    "Sources/Textures/SrcrecDstrec",
+    "Sources/Textures/SpriteAnimation",
+    "Sources/Textures/BackgroundScrolling",
+    "Sources/Textures/BlendModes",
+    "Sources/Textures/Bunnymark",
+    "Sources/Textures/ImageDrawing",
+    "Sources/Textures/ImageChannel",
+    "Sources/Textures/ImageText",
+    "Sources/Textures/ImageProcessing",
+    "Sources/Textures/ImageKernel",
+    "Sources/Textures/NpatchDrawing",
+    "Sources/Textures/ParticlesBlending",
+    "Sources/Textures/RawData",
+    "Sources/Textures/PolygonDrawing",
 ]
 
 func targetName(_ path: String) -> String {

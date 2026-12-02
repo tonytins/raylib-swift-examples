@@ -16,7 +16,9 @@ swift run basic-window
 ```
 
 Each example runs under raylib's name without its category prefix:
-`core_basic_window` becomes `basic-window`. The source is in `Sources/<Category>/<Name>/`.
+`core_basic_window` becomes `basic-window`. Where two categories share a name, the later
+one keeps its prefix: `textures_logo_raylib` is `textures-logo-raylib`, next to shapes'
+`logo-raylib`. The source is in `Sources/<Category>/<Name>/`.
 
 raylib-swift's [requirements](https://github.com/tonytins/raylib-swift#requirements)
 apply: Swift 6.1 or later, and on Linux the X11 and GL development headers.
@@ -99,6 +101,25 @@ apply: Swift 6.1 or later, and on Linux the X11 and GL development headers.
 | Text | `unicode-ranges` | [`text_unicode_ranges.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_unicode_ranges.c) |
 | Text | `unicode-emojis` | [`text_unicode_emojis.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_unicode_emojis.c) |
 | Text | `3d-drawing` | [`text_3d_drawing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_3d_drawing.c) |
+| Textures | `textures-logo-raylib` | [`textures_logo_raylib.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_logo_raylib.c) |
+| Textures | `image-loading` | [`textures_image_loading.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_image_loading.c) |
+| Textures | `image-rotate` | [`textures_image_rotate.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_image_rotate.c) |
+| Textures | `to-image` | [`textures_to_image.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_to_image.c) |
+| Textures | `srcrec-dstrec` | [`textures_srcrec_dstrec.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_srcrec_dstrec.c) |
+| Textures | `sprite-animation` | [`textures_sprite_animation.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_sprite_animation.c) |
+| Textures | `background-scrolling` | [`textures_background_scrolling.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_background_scrolling.c) |
+| Textures | `blend-modes` | [`textures_blend_modes.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_blend_modes.c) |
+| Textures | `bunnymark` | [`textures_bunnymark.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_bunnymark.c) |
+| Textures | `image-drawing` | [`textures_image_drawing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_image_drawing.c) |
+| Textures | `image-generation` | [`textures_image_generation.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_image_generation.c) |
+| Textures | `image-channel` | [`textures_image_channel.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_image_channel.c) |
+| Textures | `image-text` | [`textures_image_text.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_image_text.c) |
+| Textures | `image-processing` | [`textures_image_processing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_image_processing.c) |
+| Textures | `image-kernel` | [`textures_image_kernel.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_image_kernel.c) |
+| Textures | `npatch-drawing` | [`textures_npatch_drawing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_npatch_drawing.c) |
+| Textures | `particles-blending` | [`textures_particles_blending.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_particles_blending.c) |
+| Textures | `raw-data` | [`textures_raw_data.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_raw_data.c) |
+| Textures | `polygon-drawing` | [`textures_polygon_drawing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_polygon_drawing.c) |
 
 ## How Swift differs from raylib's C
 
@@ -142,6 +163,12 @@ with an example that shows each one.
 | `IsKeyPressed(KEY_ZERO)` | `IsKeyPressed(KeyboardKey.zero)`: a bare `.zero` could also be `Int32.zero` for raylib's C version | `unicode-ranges` |
 | A pointer into a `calloc`'d array | A Swift array, and an index (or `nil`) in place of the pointer | `simple-particles` |
 | `UpdateCamera(&camera, mode)` | The same: pass a `var` with `&` where raylib takes a pointer | `3d-camera-free` |
+| `Color *pixels = (Color *)MemAlloc(...)` | `MemAlloc(...)`, then `bindMemory(to: Color.self, capacity:)` to write the pixels as `Color`s; `Image(data:...)` takes the raw pointer | `raw-data` |
+| `(NPatchInfo){ source, 0, 0, 0, 0, NPATCH_NINE_PATCH }` | `NPatchInfo(source: ..., left: 0, top: 0, right: 0, bottom: 0, layout: .ninePatch)`, with every field labeled | `npatch-drawing` |
+| `blendMode++` on a `BlendMode` | Stepped through its raw value, `BlendMode(rawValue: blendMode.rawValue + 1)!` | `blend-modes` |
+| `i = MAX_PARTICLES` to leave a `for` loop | `break` | `particles-blending` |
+| `texture.width` in an `int` expression | `Int(texture.width)` or `Float(texture.width)`: a texture's size is `Int32`, and mixing it with `Int` or `Float` doesn't compile | `srcrec-dstrec`, `background-scrolling` |
+| `float *kernel` with a separate size | `inout [Float]`, called with `&kernel` | `image-kernel` |
 
 ## Resources
 
@@ -169,6 +196,12 @@ line-ending settings can't change them. They are **not** covered by this
 repository's zlib license: each `resources` folder has a `LICENSE.md` with the rows from
 raylib's own license table for those files. Some are freeware fonts rather than open
 licenses, redistributed as raylib does.
+
+Some textures are less clear-cut: raylib's table lists `cat.png`, `parrots.png` and
+`ninepatch_button.png` with an unknown license, `scarfy.png` and `fudesumi.png` as
+CC-BY-NC (no commercial use), and doesn't list `fudesumi.raw` at all. They're copied so the
+examples run as raylib ships them, and each one's `LICENSE.md` flags them under **Check
+before reusing**. Don't reuse them in your own work without checking their source.
 
 ## Adding an example
 
