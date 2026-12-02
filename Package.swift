@@ -32,6 +32,7 @@ let examples: [(name: String, path: String)] = [
     ("drop-files", "Sources/Core/DropFiles"),
     ("2d-camera-platformer", "Sources/Core/2DCameraPlatformer"),
     ("3d-camera-fps", "Sources/Core/3DCameraFps"),
+    ("3d-camera-first-person", "Sources/Core/3DCameraFirstPerson"),
     ("input-virtual-controls", "Sources/Core/InputVirtualControls"),
     ("random-sequence", "Sources/Core/RandomSequence"),
     ("monitor-detector", "Sources/Core/MonitorDetector"),

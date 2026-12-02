@@ -51,6 +51,7 @@ apply: Swift 6.1 or later, and on Linux the X11 and GL development headers.
 | Core | `drop-files` | [`core_drop_files.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_drop_files.c) |
 | Core | `2d-camera-platformer` | [`core_2d_camera_platformer.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_2d_camera_platformer.c) |
 | Core | `3d-camera-fps` | [`core_3d_camera_fps.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_3d_camera_fps.c) |
+| Core | `3d-camera-first-person` | [`core_3d_camera_first_person.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_3d_camera_first_person.c) |
 | Core | `input-virtual-controls` | [`core_input_virtual_controls.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_input_virtual_controls.c) |
 | Core | `random-sequence` | [`core_random_sequence.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_random_sequence.c) |
 | Core | `monitor-detector` | [`core_monitor_detector.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_monitor_detector.c) |
