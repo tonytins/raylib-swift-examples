@@ -82,12 +82,12 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 
         ClearBackground(.rayWhite)
 
-        for i in 0..<Int(GetScreenWidth())/200 { DrawRectangle(200*i, 0, 1, Int(GetScreenHeight()), .skyBlue) }
+        for i in 0..<GetScreenWidth()/200 { DrawRectangle(200*i, 0, 1, GetScreenHeight(), .skyBlue) }
 
-        DrawCircle(Int(position), Int(GetScreenHeight())/2 - 25, 50, .red)
+        DrawCircle(Int(position), GetScreenHeight()/2 - 25, 50, .red)
 
-        DrawText(TextFormat("%03.0f ms", timeCounter*1000.0), Int(position) - 40, Int(GetScreenHeight())/2 - 100, 20, .maroon)
-        DrawText(TextFormat("PosX: %03.0f", position), Int(position) - 50, Int(GetScreenHeight())/2 + 40, 20, .black)
+        DrawText(TextFormat("%03.0f ms", timeCounter*1000.0), Int(position) - 40, GetScreenHeight()/2 - 100, 20, .maroon)
+        DrawText(TextFormat("PosX: %03.0f", position), Int(position) - 50, GetScreenHeight()/2 + 40, 20, .black)
 
         DrawText("Circle is moving at a constant 200 pixels/sec,\nindependently of the frame rate.", 10, 10, 20, .darkGray)
         DrawText("PRESS SPACE to PAUSE MOVEMENT", 10, GetScreenHeight() - 60, 20, .gray)

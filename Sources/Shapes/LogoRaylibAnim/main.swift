@@ -123,7 +123,8 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 
             DrawRectangle(GetScreenWidth()/2 - 112, GetScreenHeight()/2 - 112, 224, 224, Fade(.rayWhite, alpha))
 
-            DrawText(TextSubtext("raylib", 0, lettersCount), GetScreenWidth()/2 - 44, GetScreenHeight()/2 + 48, 50, Fade(.black, alpha))
+            // String's prefix() in place of TextSubtext(), which returns a C pointer
+            DrawText(String("raylib".prefix(lettersCount)), GetScreenWidth()/2 - 44, GetScreenHeight()/2 + 48, 50, Fade(.black, alpha))
         } else if state == 4 {
             DrawText("[R] REPLAY", 340, 200, 20, .gray)
         }

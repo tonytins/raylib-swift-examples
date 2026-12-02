@@ -49,7 +49,7 @@ func GenerateRandomColorRectSequence(_ rectCount: Float, _ rectWidth: Float, _ s
 
     // LoadRandomSequence() still returns C memory, which UnloadRandomSequence() frees. It
     // returns NULL only when count is larger than the range, and here they're equal.
-    let seq = LoadRandomSequence(UInt32(rectCount), 0, Int(rectCount) - 1)!
+    let seq = LoadRandomSequence(Int(rectCount), 0, Int(rectCount) - 1)!
     let rectSeqWidth = rectCount*rectWidth
     let startX = (screenWidth - rectSeqWidth)*0.5
 
@@ -67,7 +67,7 @@ func GenerateRandomColorRectSequence(_ rectCount: Float, _ rectWidth: Float, _ s
 
 // C takes a pointer to the array; inout lets the function change the caller's array.
 func ShuffleColorRectSequence(_ rectangles: inout [ColorRect], _ rectCount: Int) {
-    let seq = LoadRandomSequence(UInt32(rectCount), 0, rectCount - 1)!
+    let seq = LoadRandomSequence(rectCount, 0, rectCount - 1)!
 
     for i1 in 0..<rectCount {
         let i2 = Int(seq[i1])

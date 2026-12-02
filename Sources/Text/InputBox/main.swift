@@ -51,19 +51,13 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
         // Set the window's cursor to the I-Beam
         SetMouseCursor(.ibeam)
 
-        // Get char pressed (unicode character) on the queue
-        // GetCharPressed() returns an Int32 Unicode code point; 0 means the queue is empty.
-        var key = GetCharPressed()
-
-        // Check if more characters have been pressed on the same frame
-        while key > 0 {
+        // Get each char pressed (unicode character) on the queue, until it's empty (nil)
+        while let key = GetCharPressed() {
             // NOTE: Only allow keys in range [32..125]
-            if (key >= 32) && (key <= 125) && (letterCount < MAX_INPUT_CHARS) {
-                name.append(Character(Unicode.Scalar(UInt8(key))))
+            if (32...125).contains(key.value) && (letterCount < MAX_INPUT_CHARS) {
+                name.append(Character(key))
                 letterCount += 1
             }
-
-            key = GetCharPressed()  // Check next character in the queue
         }
 
         if IsKeyPressed(.backspace) {
@@ -112,10 +106,6 @@ CloseWindow()  // Close window and OpenGL context
 // Check if any key is pressed
 // NOTE: We limit keys check to keys between 32 (KEY_SPACE) and 126
 func IsAnyKeyPressed() -> Bool {
-    var keyPressed = false
-    let key = GetKeyPressed()
-
-    if (key >= 32) && (key <= 126) { keyPressed = true }
-
-    return keyPressed
+    guard let key = GetKeyPressed() else { return false }
+    return (32...126).contains(key.rawValue)
 }

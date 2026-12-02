@@ -90,12 +90,10 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
             DrawRectangleRec(boxCollision, .lime)
 
             // Draw collision message
-            // GetScreenWidth() returns Int32 while MeasureText returns Int; every int argument
-            // in one call must share a type, so convert with Int().
-            DrawText("COLLISION!", Int(GetScreenWidth())/2 - MeasureText("COLLISION!", 20)/2, screenUpperLimit/2 - 10, 20, .black)
+            DrawText("COLLISION!", GetScreenWidth()/2 - MeasureText("COLLISION!", 20)/2, screenUpperLimit/2 - 10, 20, .black)
 
             // Draw collision area
-            DrawText("Collision Area: \(Int(boxCollision.width)*Int(boxCollision.height))", Int(GetScreenWidth())/2 - 100, screenUpperLimit + 10, 20, .black)
+            DrawText("Collision Area: \(Int(boxCollision.width)*Int(boxCollision.height))", GetScreenWidth()/2 - 100, screenUpperLimit + 10, 20, .black)
         }
 
         // Draw help instructions

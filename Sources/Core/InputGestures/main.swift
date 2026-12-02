@@ -46,8 +46,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
     // Update
     //----------------------------------------------------------------------------------
     lastGesture = currentGesture
-    // GetGestureDetected() returns a C int, so it's wrapped back into the Gesture flags.
-    currentGesture = Gesture(rawValue: UInt32(GetGestureDetected()))
+    currentGesture = GetGestureDetected()
     touchPosition = GetTouchPosition(0)
 
     if CheckCollisionPointRec(touchPosition, touchArea) && (currentGesture != Gesture.none) {

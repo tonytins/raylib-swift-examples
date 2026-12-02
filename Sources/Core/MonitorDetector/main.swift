@@ -41,7 +41,7 @@ let screenHeight = 450
 InitWindow(screenWidth, screenHeight, "raylib [core] example - monitor detector")
 
 var monitors = Array(repeating: MonitorInfo(), count: MAX_MONITORS)
-var currentMonitorIndex = Int(GetCurrentMonitor())
+var currentMonitorIndex = GetCurrentMonitor()
 var monitorCount = 0
 
 SetTargetFPS(60)  // Set our game to run at 60 frames-per-second
@@ -59,7 +59,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
     var monitorOffsetX = 0
 
     // Rebuild monitors array every frame
-    monitorCount = Int(GetMonitorCount())
+    monitorCount = GetMonitorCount()
     for i in 0..<monitorCount {
         // GetMonitorName() returns a C string, copied here into a Swift String.
         monitors[i] = MonitorInfo(
@@ -88,7 +88,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
         if currentMonitorIndex == monitorCount { currentMonitorIndex = 0 }
 
         SetWindowMonitor(currentMonitorIndex)  // Move window to currentMonitorIndex
-    } else { currentMonitorIndex = Int(GetCurrentMonitor()) }  // Get currentMonitorIndex if manually moved
+    } else { currentMonitorIndex = GetCurrentMonitor() }  // Get currentMonitorIndex if manually moved
 
     var monitorScale: Float = 0.6
 

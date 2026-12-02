@@ -40,7 +40,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
     if IsKeyPressed(.s) { scissorMode = !scissorMode }
 
     // Centre the scissor area around the mouse position
-    // GetMouseX() returns Int32, which Swift won't mix with Float.
+    // GetMouseX() returns Int, which Swift won't mix with Float.
     scissorArea.x = Float(GetMouseX()) - scissorArea.width/2
     scissorArea.y = Float(GetMouseY()) - scissorArea.height/2
     //----------------------------------------------------------------------------------

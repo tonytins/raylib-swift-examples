@@ -140,8 +140,8 @@ func KeepWidthCentered(_ screenWidth: Int, _ screenHeight: Int, _ gameWidth: Int
 }
 
 func ResizeRenderSize(_ viewportType: ViewportType, _ screenWidth: inout Int, _ screenHeight: inout Int, _ gameWidth: Int, _ gameHeight: Int, _ sourceRect: inout Rectangle, _ destRect: inout Rectangle, _ target: inout RenderTexture2D) {
-    screenWidth = Int(GetScreenWidth())
-    screenHeight = Int(GetScreenHeight())
+    screenWidth = GetScreenWidth()
+    screenHeight = GetScreenHeight()
 
     switch viewportType {
         case .keepAspectInteger: KeepAspectCenteredInteger(screenWidth, screenHeight, gameWidth, gameHeight, &sourceRect, &destRect)

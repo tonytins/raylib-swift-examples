@@ -191,8 +191,8 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
         DrawText("right click to create new balls (keep left control pressed to create a lot)", 10, 30, 10, .darkGray)
         DrawText("use mouse wheel to change gravity", 10, 50, 10, .darkGray)
         DrawText("middle click to shake", 10, 70, 10, .darkGray)
-        DrawText("BALL COUNT: \(balls.count)", 10, Int(GetScreenHeight()) - 70, 20, .black)
-        DrawText(TextFormat("GRAVITY: %.2f", gravity), 10, Int(GetScreenHeight()) - 40, 20, .black)
+        DrawText("BALL COUNT: \(balls.count)", 10, GetScreenHeight() - 70, 20, .black)
+        DrawText(TextFormat("GRAVITY: %.2f", gravity), 10, GetScreenHeight() - 40, 20, .black)
 
     EndDrawing()
     //----------------------------------------------------------------------------------

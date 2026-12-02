@@ -100,7 +100,6 @@ with an example that shows each one.
 | `KEY_SPACE`, `RAYWHITE` | `.space`, `.rayWhite` in a call; `KeyboardKey.space` elsewhere | `input-keys` |
 | `camera.projection = CAMERA_PERSPECTIVE` | `camera.projection = .perspective`: raylib-swift types the struct fields that hold an enum | `3d-camera-mode` |
 | An `int` used where a `float` is expected | `Float(screenWidth)`: Swift never converts between number types on its own | `2d-camera`, `collision-area` |
-| `GetScreenWidth()/2 - MeasureText(...)` | `Int(GetScreenWidth())/2 - MeasureText(...)`: `GetScreenWidth()` returns `Int32`, and one call can't mix `Int32` and `Int` | `collision-area` |
 | `if (count%2)` | `if count%2 != 0`: an `int` isn't a boolean | `bouncing-ball`, `colors-palette` |
 | `TextFormat("Score: %i", score)` | `"Score: \(score)"`, or raylib-swift's `TextFormat` for formatting interpolation can't do | `delta-time`, `format-text` |
 | `TextFormat("%03i", y)` | `TextFormat("%03i", Int32(y))`: `%i` reads a 32-bit C `int`, and Swift's `Int` is 64-bit | `input-mouse-wheel` |
@@ -112,7 +111,9 @@ with an example that shows each one.
 | `sizeof(colors)/sizeof(Color)` | `colors.count` | `dashed-line`, `math-angle-rotation` |
 | `for (float x = -n; x <= n; x += step)` | `for x in stride(from: -n, through: n, by: step)` | `3d-camera-split-screen` |
 | `float dx = 0, dy = 0;` | `var dx: Float = 0, dy: Float = 0`: in Swift the type covers only the first name, and the rest would be `Double` | `following-eyes` |
-| `int currentGesture = GetGestureDetected()` | `Gesture(rawValue: UInt32(GetGestureDetected()))`: `Gesture` is a set of flags, and `GetGestureDetected()` still returns a C `int` | `input-gestures` |
+| `int currentGesture = GetGestureDetected()` | `currentGesture = GetGestureDetected()`, a `Gesture` set of flags | `input-gestures` |
+| `int key = GetCharPressed(); while (key > 0) { ...; key = GetCharPressed(); }` | `while let key = GetCharPressed() { ... }`: it returns `Unicode.Scalar?`, `nil` once the queue is empty; `GetKeyPressed()` returns `KeyboardKey?` the same way | `input-box`, `keyboard-testbed` |
+| `TextSubtext("raylib", 0, count)` | `String("raylib".prefix(count))`: raylib's text functions return C pointers, and Swift's `String` does the same job | `logo-raylib-anim` |
 | `TextCopy(filePaths[i], droppedFiles.paths[i])` | `String(cString: droppedFiles.paths[i]!)`, copied before `UnloadDroppedFiles` frees it | `drop-files` |
 | `void UpdatePlayer(Player *player)`, called with `&player` | `func UpdatePlayer(_ player: inout Player)`, called with `&player` | `2d-camera-platformer`, `digital-clock` |
 | `static` globals that functions read and write | Top-level `var`s, with `@MainActor` on the functions that use them: Swift 6 puts `main.swift`'s top-level variables on the main actor | `input-actions`, `3d-camera-fps` |

@@ -266,7 +266,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
             // Draw clock using default raylib font
             // %02i reads a C int, so each value is narrowed to Int32 first
             let clockTime = TextFormat("%02i:%02i:%02i", Int32(clock.hour.value), Int32(clock.minute.value), Int32(clock.second.value))
-            DrawText(clockTime, Int(GetScreenWidth())/2 - MeasureText(clockTime, 150)/2, 300, 150, .black)
+            DrawText(clockTime, GetScreenWidth()/2 - MeasureText(clockTime, 150)/2, 300, 150, .black)
         }
 
         DrawText("Press [SPACE] to switch clock mode: \((clockMode == CLOCK_DIGITAL) ? "DIGITAL CLOCK" : "ANALOGUE CLOCK")", 10, 10, 20, .darkGray)
