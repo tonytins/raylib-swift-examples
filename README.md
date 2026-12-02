@@ -186,6 +186,19 @@ A few examples depend on the platform or write files:
 | Shaders | `model-shader` | [`shaders_model_shader.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_model_shader.c) |
 | Shaders | `multi-sample2d` | [`shaders_multi_sample2d.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_multi_sample2d.c) |
 | Shaders | `normalmap-rendering` | [`shaders_normalmap_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_normalmap_rendering.c) |
+| Shaders | `palette-switch` | [`shaders_palette_switch.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_palette_switch.c) |
+| Shaders | `postprocessing` | [`shaders_postprocessing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_postprocessing.c) |
+| Shaders | `raymarching-rendering` | [`shaders_raymarching_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_raymarching_rendering.c) |
+| Shaders | `rounded-rectangle` | [`shaders_rounded_rectangle.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_rounded_rectangle.c) |
+| Shaders | `shadowmap-rendering` | [`shaders_shadowmap_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_shadowmap_rendering.c) |
+| Shaders | `shapes-textures` | [`shaders_shapes_textures.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_shapes_textures.c) |
+| Shaders | `simple-mask` | [`shaders_simple_mask.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_simple_mask.c) |
+| Shaders | `spotlight-rendering` | [`shaders_spotlight_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_spotlight_rendering.c) |
+| Shaders | `texture-outline` | [`shaders_texture_outline.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_texture_outline.c) |
+| Shaders | `texture-rendering` | [`shaders_texture_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_texture_rendering.c) |
+| Shaders | `texture-tiling` | [`shaders_texture_tiling.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_texture_tiling.c) |
+| Shaders | `texture-waves` | [`shaders_texture_waves.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_texture_waves.c) |
+| Shaders | `vertex-displacement` | [`shaders_vertex_displacement.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_vertex_displacement.c) |
 
 ## How Swift differs from raylib's C
 
@@ -259,6 +272,10 @@ with an example that shows each one.
 | `SetShaderValue(shader, loc, (float[4]){ 0.1f, 0.1f, 0.1f, 1.0f }, SHADER_UNIFORM_VEC4)` | `[0.1, 0.1, 0.1, 1.0] as [Float]`: an array passes as a pointer to its elements | `basic-lighting`, `mesh-instancing` |
 | `Matrix *transforms = RL_CALLOC(n, sizeof(Matrix))` passed to `DrawMeshInstanced()` | A Swift array of `Matrix`, which needs no freeing | `mesh-instancing` |
 | `#if defined(PLATFORM_DESKTOP)` | The desktop branch only, since raylib-swift builds for desktop | `mandelbrot-set` |
+| `char posName[32] = "spots[x].pos"; posName[6] = '0' + i;` | `"spots[\(i)].pos"`: interpolation builds the name | `spotlight-rendering` |
+| `IsKeyPressed('Z')`, a character for a key | `IsKeyPressed(.z)`: C's character is the same number as `KEY_Z` | `texture-tiling` |
+| An `enum` whose values index an array and step with `++` | `Int` constants, `let FX_GRAYSCALE = 0` and so on, so they still index and count | `postprocessing` |
+| `static const int palettes[3][24]` sent with `SHADER_UNIFORM_IVEC3` | `[[Int32]]`: each row passes as a pointer to 4-byte ints | `palette-switch` |
 
 ## Resources
 
@@ -290,11 +307,11 @@ licenses, redistributed as raylib does.
 Some files are less clear-cut, going by raylib's license tables:
 
 - **Unknown license:** `cat.png`, `parrots.png`, `ninepatch_button.png` (textures);
-  `skybox.png` (models)
+  `skybox.png` (models); `space.png` (shaders)
 - **No license yet:** the `.vox` models, which their author hasn't licensed (models)
 - **CC-BY-NC, no commercial use:** `scarfy.png`, `fudesumi.png` (textures); the castle and
   turret models and their textures (models); `fudesumi.png`, the barracks and watermill
-  models and their textures (shaders)
+  models and their textures, and the church model and texture (shaders)
 - **Not listed at all:** `fudesumi.raw`, `scarfy_run.gif`, `booth.png`, `road.png`,
   `patterns.png` (textures); `skillbot.png`, `cesium_man.m3d`, `fez.vox`, and `character.obj` with its
   texture, which the example credits to kenney.nl (models); the old car model and textures,

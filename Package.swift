@@ -160,6 +160,19 @@ let examples: [(name: String, path: String)] = [
     ("model-shader", "Sources/Shaders/ModelShader"),
     ("multi-sample2d", "Sources/Shaders/MultiSample2D"),
     ("normalmap-rendering", "Sources/Shaders/NormalmapRendering"),
+    ("palette-switch", "Sources/Shaders/PaletteSwitch"),
+    ("postprocessing", "Sources/Shaders/Postprocessing"),
+    ("raymarching-rendering", "Sources/Shaders/RaymarchingRendering"),
+    ("rounded-rectangle", "Sources/Shaders/RoundedRectangle"),
+    ("shadowmap-rendering", "Sources/Shaders/ShadowmapRendering"),
+    ("shapes-textures", "Sources/Shaders/ShapesTextures"),
+    ("simple-mask", "Sources/Shaders/SimpleMask"),
+    ("spotlight-rendering", "Sources/Shaders/SpotlightRendering"),
+    ("texture-outline", "Sources/Shaders/TextureOutline"),
+    ("texture-rendering", "Sources/Shaders/TextureRendering"),
+    ("texture-tiling", "Sources/Shaders/TextureTiling"),
+    ("texture-waves", "Sources/Shaders/TextureWaves"),
+    ("vertex-displacement", "Sources/Shaders/VertexDisplacement"),
 ]
 
 // A target's module name comes from its name, with characters a Swift identifier can't hold
@@ -242,6 +255,19 @@ let examplesWithResources: Set<String> = [
     "Sources/Shaders/ModelShader",
     "Sources/Shaders/MultiSample2D",
     "Sources/Shaders/NormalmapRendering",
+    "Sources/Shaders/PaletteSwitch",
+    "Sources/Shaders/Postprocessing",
+    "Sources/Shaders/RaymarchingRendering",
+    "Sources/Shaders/RoundedRectangle",
+    "Sources/Shaders/ShadowmapRendering",
+    "Sources/Shaders/ShapesTextures",
+    "Sources/Shaders/SimpleMask",
+    "Sources/Shaders/SpotlightRendering",
+    "Sources/Shaders/TextureOutline",
+    "Sources/Shaders/TextureRendering",
+    "Sources/Shaders/TextureTiling",
+    "Sources/Shaders/TextureWaves",
+    "Sources/Shaders/VertexDisplacement",
 ]
 
 func targetName(_ path: String) -> String {
