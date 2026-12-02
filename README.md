@@ -49,6 +49,15 @@ apply: Swift 6.1 or later, and on Linux the X11 and GL development headers.
 | Core | `3d-camera-split-screen` | [`core_3d_camera_split_screen.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_3d_camera_split_screen.c) |
 | Core | `custom-frame-control` | [`core_custom_frame_control.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_custom_frame_control.c) |
 | Core | `drop-files` | [`core_drop_files.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_drop_files.c) |
+| Core | `2d-camera-platformer` | [`core_2d_camera_platformer.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_2d_camera_platformer.c) |
+| Core | `3d-camera-fps` | [`core_3d_camera_fps.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_3d_camera_fps.c) |
+| Core | `input-virtual-controls` | [`core_input_virtual_controls.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_input_virtual_controls.c) |
+| Core | `random-sequence` | [`core_random_sequence.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_random_sequence.c) |
+| Core | `monitor-detector` | [`core_monitor_detector.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_monitor_detector.c) |
+| Core | `input-actions` | [`core_input_actions.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_input_actions.c) |
+| Core | `undo-redo` | [`core_undo_redo.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_undo_redo.c) |
+| Core | `viewport-scaling` | [`core_viewport_scaling.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_viewport_scaling.c) |
+| Core | `keyboard-testbed` | [`core_keyboard_testbed.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_keyboard_testbed.c) |
 | Shapes | `basic-shapes` | [`shapes_basic_shapes.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_basic_shapes.c) |
 | Shapes | `bouncing-ball` | [`shapes_bouncing_ball.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_bouncing_ball.c) |
 | Shapes | `colors-palette` | [`shapes_colors_palette.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_colors_palette.c) |
@@ -65,9 +74,19 @@ apply: Swift 6.1 or later, and on Linux the X11 and GL development headers.
 | Shapes | `ellipse-collision` | [`shapes_ellipse_collision.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_ellipse_collision.c) |
 | Shapes | `lines-drawing` | [`shapes_lines_drawing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_lines_drawing.c) |
 | Shapes | `starfield-effect` | [`shapes_starfield_effect.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_starfield_effect.c) |
+| Shapes | `logo-raylib-anim` | [`shapes_logo_raylib_anim.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_logo_raylib_anim.c) |
+| Shapes | `double-pendulum` | [`shapes_double_pendulum.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_double_pendulum.c) |
+| Shapes | `clock-of-clocks` | [`shapes_clock_of_clocks.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_clock_of_clocks.c) |
+| Shapes | `ball-physics` | [`shapes_ball_physics.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_ball_physics.c) |
+| Shapes | `bullet-hell` | [`shapes_bullet_hell.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_bullet_hell.c) |
+| Shapes | `penrose-tile` | [`shapes_penrose_tile.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_penrose_tile.c) |
+| Shapes | `digital-clock` | [`shapes_digital_clock.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_digital_clock.c) |
 | Text | `format-text` | [`text_format_text.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_format_text.c) |
 | Text | `input-box` | [`text_input_box.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_input_box.c) |
 | Text | `writing-anim` | [`text_writing_anim.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_writing_anim.c) |
+| Text | `words-alignment` | [`text_words_alignment.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_words_alignment.c) |
+| Text | `rectangle-bounds` | [`text_rectangle_bounds.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_rectangle_bounds.c) |
+| Text | `inline-styling` | [`text_inline_styling.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_inline_styling.c) |
 
 ## How Swift differs from raylib's C
 
@@ -94,6 +113,13 @@ with an example that shows each one.
 | `float dx = 0, dy = 0;` | `var dx: Float = 0, dy: Float = 0`: in Swift the type covers only the first name, and the rest would be `Double` | `following-eyes` |
 | `int currentGesture = GetGestureDetected()` | `Gesture(rawValue: UInt32(GetGestureDetected()))`: `Gesture` is a set of flags, and `GetGestureDetected()` still returns a C `int` | `input-gestures` |
 | `TextCopy(filePaths[i], droppedFiles.paths[i])` | `String(cString: droppedFiles.paths[i]!)`, copied before `UnloadDroppedFiles` frees it | `drop-files` |
+| `void UpdatePlayer(Player *player)`, called with `&player` | `func UpdatePlayer(_ player: inout Player)`, called with `&player` | `2d-camera-platformer`, `digital-clock` |
+| `static` globals that functions read and write | Top-level `var`s, with `@MainActor` on the functions that use them: Swift 6 puts `main.swift`'s top-level variables on the main actor | `input-actions`, `3d-camera-fps` |
+| A `static` local that keeps its value between calls | A global `var` next to the function, since Swift functions have no static locals | `2d-camera-platformer` |
+| An array of function pointers | An array of functions, `[(inout Camera2D, ...) -> Void]` | `2d-camera-platformer` |
+| `memcmp()` and `memcpy()` on structs | `==` on an `Equatable` struct, and plain assignment | `undo-redo` |
+| `localtime(&t)->tm_sec` | `localtime(&t).pointee.tm_sec`, with `import Foundation` | `clock-of-clocks`, `digital-clock` |
+| `TraceLog(LOG_INFO, "...", key)` | Not callable: Swift can't call C functions that take `...`. The ports `print()` instead | `keyboard-testbed`, `penrose-tile` |
 | A pointer into a `calloc`'d array | A Swift array, and an index (or `nil`) in place of the pointer | `simple-particles` |
 | `UpdateCamera(&camera, mode)` | The same: pass a `var` with `&` where raylib takes a pointer | `3d-camera-free` |
 
