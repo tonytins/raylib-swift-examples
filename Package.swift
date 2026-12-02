@@ -71,6 +71,7 @@ let examples: [(name: String, path: String)] = [
     ("rectangle-bounds", "Sources/Text/RectangleBounds"),
     ("inline-styling", "Sources/Text/InlineStyling"),
     ("strings-management", "Sources/Text/StringsManagement"),
+    ("font-loading", "Sources/Text/FontLoading"),
 ]
 
 // A target's module name comes from its name, with characters a Swift identifier can't hold
@@ -78,6 +79,12 @@ let examples: [(name: String, path: String)] = [
 // become _d_camera_split_screen. Each target is named after its path instead (Sources/Core/
 // 2DCameraSplitScreen becomes Core2DCameraSplitScreen), and an executable product carries
 // the example's name.
+// Examples that load files keep them in a resources folder next to main.swift, copied as is
+// into the example's bundle and found with Bundle.module. See "Resources" in the README.
+let examplesWithResources: Set<String> = [
+    "Sources/Text/FontLoading",
+]
+
 func targetName(_ path: String) -> String {
     path.split(separator: "/").dropFirst().joined()
 }
@@ -95,7 +102,8 @@ let package = Package(
         .executableTarget(
             name: targetName(example.path),
             dependencies: [.product(name: "Raylib", package: "raylib-swift")],
-            path: example.path
+            path: example.path,
+            resources: examplesWithResources.contains(example.path) ? [.copy("resources")] : nil
         )
     }
 )

@@ -90,6 +90,7 @@ apply: Swift 6.1 or later, and on Linux the X11 and GL development headers.
 | Text | `rectangle-bounds` | [`text_rectangle_bounds.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_rectangle_bounds.c) |
 | Text | `inline-styling` | [`text_inline_styling.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_inline_styling.c) |
 | Text | `strings-management` | [`text_strings_management.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_strings_management.c) |
+| Text | `font-loading` | [`text_font_loading.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_font_loading.c) |
 
 ## How Swift differs from raylib's C
 
@@ -125,8 +126,35 @@ with an example that shows each one.
 | `localtime(&t)->tm_sec` | `localtime(&t).pointee.tm_sec`, with `import Foundation` | `clock-of-clocks`, `digital-clock` |
 | `TraceLog(LOG_INFO, "...", key)` | Not callable: Swift can't call C functions that take `...`. The ports `print()` instead | `keyboard-testbed`, `penrose-tile` |
 | A pointer into an array (`TextParticle *tp = &tps[i]`), passed with the array and a count | The element's index: read and write `tps[i]`, and pass the array `inout`. Its `count` replaces the separate count | `strings-management` |
+| `LoadFont("resources/pixantiqua.fnt")`, relative to the working directory | `LoadFont(resourcePath("pixantiqua.fnt"))`, where `resourcePath` looks the file up in `Bundle.module`. See [Resources](#resources) | `font-loading` |
 | A pointer into a `calloc`'d array | A Swift array, and an index (or `nil`) in place of the pointer | `simple-particles` |
 | `UpdateCamera(&camera, mode)` | The same: pass a `var` with `&` where raylib takes a pointer | `3d-camera-free` |
+
+## Resources
+
+raylib's examples load files from `resources/`, relative to the working directory, so
+they only work when run from their category's folder. Here, an example that loads files
+keeps them in a `resources` folder next to its `main.swift`. SwiftPM copies that folder
+into the example's bundle, and the example finds each file with `Bundle.module`:
+
+```swift
+func resourcePath(_ name: String) -> String {
+    guard let url = Bundle.module.url(forResource: name, withExtension: nil, subdirectory: "resources") else {
+        fatalError("Missing resource: resources/\(name) isn't in this example's bundle")
+    }
+    return url.path
+}
+```
+
+That works from any directory, including `swift run`, on macOS and Linux, and it's how a
+game built on raylib-swift would ship its own files. Each example declares the function
+itself, so it stays a single readable file.
+
+The files are copied unchanged from raylib's `examples/<category>/resources` at the tag in
+`RAYLIB_VERSION`, and only the ones the example uses. They are **not** covered by this
+repository's zlib license: each `resources` folder has a `LICENSE.md` with the rows from
+raylib's own license table for those files. Some are freeware fonts rather than open
+licenses, redistributed as raylib does.
 
 ## Adding an example
 
@@ -134,9 +162,12 @@ with an example that shows each one.
    tag in `RAYLIB_VERSION`.
 2. Keep raylib's header comment and copyright line, and add a line saying it's a Swift
    port and was altered from the original. The zlib license requires both.
-3. Add it to the `examples` list in `Package.swift` and to the table above.
+3. Add it to the `examples` list in `Package.swift` and to the table above. If it loads
+   files, copy them into its `resources` folder with their `LICENSE.md` rows, and add its
+   path to `examplesWithResources`.
 4. Build it and run it. Compiling isn't enough: check that it behaves like the original.
 
 ## License
 
-zlib, the same as raylib and raylib-swift. See [`LICENSE`](LICENSE).
+zlib, the same as raylib and raylib-swift. See [`LICENSE`](LICENSE). Files in `resources`
+folders keep their own licenses; see [Resources](#resources).
