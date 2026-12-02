@@ -91,6 +91,14 @@ apply: Swift 6.1 or later, and on Linux the X11 and GL development headers.
 | Text | `inline-styling` | [`text_inline_styling.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_inline_styling.c) |
 | Text | `strings-management` | [`text_strings_management.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_strings_management.c) |
 | Text | `font-loading` | [`text_font_loading.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_font_loading.c) |
+| Text | `font-spritefont` | [`text_font_spritefont.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_font_spritefont.c) |
+| Text | `sprite-fonts` | [`text_sprite_fonts.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_sprite_fonts.c) |
+| Text | `font-filters` | [`text_font_filters.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_font_filters.c) |
+| Text | `font-sdf` | [`text_font_sdf.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_font_sdf.c) |
+| Text | `codepoints-loading` | [`text_codepoints_loading.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_codepoints_loading.c) |
+| Text | `unicode-ranges` | [`text_unicode_ranges.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_unicode_ranges.c) |
+| Text | `unicode-emojis` | [`text_unicode_emojis.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_unicode_emojis.c) |
+| Text | `3d-drawing` | [`text_3d_drawing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_3d_drawing.c) |
 
 ## How Swift differs from raylib's C
 
@@ -106,6 +114,7 @@ with an example that shows each one.
 | `if (count%2)` | `if count%2 != 0`: an `int` isn't a boolean | `bouncing-ball`, `colors-palette` |
 | `TextFormat("Score: %i", score)` | `"Score: \(score)"`, or raylib-swift's `TextFormat` for formatting interpolation can't do | `delta-time`, `format-text` |
 | `TextFormat("%03i", y)` | `TextFormat("%03i", Int32(y))`: `%i` reads a 32-bit C `int`, and Swift's `Int` is 64-bit | `input-mouse-wheel` |
+| `TextFormat("%s camera", name)` | Interpolate it into the format, `TextFormat("\(name) camera")`: `%s` needs a C string pointer, not a Swift `String` | `3d-drawing` |
 | `char name[10]` with a `'\0'` terminator | `var name = ""`: a Swift `String` passes to raylib as a C string | `input-box` |
 | `typedef enum` with `switch` and `break` | A Swift `enum` and an exhaustive `switch`, with no `break` or `default` | `basic-screen-manager` |
 | `color.a -= 4` on an `unsigned char` | `color.a &-= 4` where it may go below zero: C wraps, and Swift stops the program | `simple-particles` |
@@ -127,6 +136,10 @@ with an example that shows each one.
 | `TraceLog(LOG_INFO, "...", key)` | Not callable: Swift can't call C functions that take `...`. The ports `print()` instead | `keyboard-testbed`, `penrose-tile` |
 | A pointer into an array (`TextParticle *tp = &tps[i]`), passed with the array and a count | The element's index: read and write `tps[i]`, and pass the array `inout`. Its `count` replaces the separate count | `strings-management` |
 | `LoadFont("resources/pixantiqua.fnt")`, relative to the working directory | `LoadFont(resourcePath("pixantiqua.fnt"))`, where `resourcePath` looks the file up in `Bundle.module`. See [Resources](#resources) | `font-loading` |
+| `LoadFontEx(path, 32, 0, 250)`, with `0` for no codepoints | `LoadFontEx(path, 32, nil, 250)`, which calls raylib's `Int32` version: raylib-swift's `Int` version doesn't take `nil` yet | `font-loading`, `font-filters` |
+| `#define GLSL_VERSION 330` on desktop, `100` elsewhere | `let GLSL_VERSION = 330`: raylib-swift builds for desktop only, so only the `glsl330` shaders are copied | `font-sdf`, `3d-drawing` |
+| `switch` cases that fall through | `fallthrough` at the end of each case that should | `unicode-ranges` |
+| `IsKeyPressed(KEY_ZERO)` | `IsKeyPressed(KeyboardKey.zero)`: a bare `.zero` could also be `Int32.zero` for raylib's C version | `unicode-ranges` |
 | A pointer into a `calloc`'d array | A Swift array, and an index (or `nil`) in place of the pointer | `simple-particles` |
 | `UpdateCamera(&camera, mode)` | The same: pass a `var` with `&` where raylib takes a pointer | `3d-camera-free` |
 
@@ -151,7 +164,8 @@ game built on raylib-swift would ship its own files. Each example declares the f
 itself, so it stays a single readable file.
 
 The files are copied unchanged from raylib's `examples/<category>/resources` at the tag in
-`RAYLIB_VERSION`, and only the ones the example uses. They are **not** covered by this
+`RAYLIB_VERSION`, and only the ones the example uses. `.gitattributes` stores them byte for byte, so
+line-ending settings can't change them. They are **not** covered by this
 repository's zlib license: each `resources` folder has a `LICENSE.md` with the rows from
 raylib's own license table for those files. Some are freeware fonts rather than open
 licenses, redistributed as raylib does.

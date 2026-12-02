@@ -72,6 +72,14 @@ let examples: [(name: String, path: String)] = [
     ("inline-styling", "Sources/Text/InlineStyling"),
     ("strings-management", "Sources/Text/StringsManagement"),
     ("font-loading", "Sources/Text/FontLoading"),
+    ("font-spritefont", "Sources/Text/FontSpritefont"),
+    ("sprite-fonts", "Sources/Text/SpriteFonts"),
+    ("font-filters", "Sources/Text/FontFilters"),
+    ("font-sdf", "Sources/Text/FontSdf"),
+    ("codepoints-loading", "Sources/Text/CodepointsLoading"),
+    ("unicode-ranges", "Sources/Text/UnicodeRanges"),
+    ("unicode-emojis", "Sources/Text/UnicodeEmojis"),
+    ("3d-drawing", "Sources/Text/3DDrawing"),
 ]
 
 // A target's module name comes from its name, with characters a Swift identifier can't hold
@@ -83,6 +91,14 @@ let examples: [(name: String, path: String)] = [
 // into the example's bundle and found with Bundle.module. See "Resources" in the README.
 let examplesWithResources: Set<String> = [
     "Sources/Text/FontLoading",
+    "Sources/Text/FontSpritefont",
+    "Sources/Text/SpriteFonts",
+    "Sources/Text/FontFilters",
+    "Sources/Text/FontSdf",
+    "Sources/Text/CodepointsLoading",
+    "Sources/Text/UnicodeRanges",
+    "Sources/Text/UnicodeEmojis",
+    "Sources/Text/3DDrawing",
 ]
 
 func targetName(_ path: String) -> String {

@@ -1,0 +1,3 @@
+# Resources are copied unchanged from raylib's examples. Store them byte for byte, so
+# line-ending settings (core.autocrlf) can't rewrite files such as dejavu.fnt's CRLF lines.
+Sources/**/resources/** -text
