@@ -59,6 +59,7 @@ apply: Swift 6.1 or later, and on Linux the X11 and GL development headers.
 | Core | `undo-redo` | [`core_undo_redo.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_undo_redo.c) |
 | Core | `viewport-scaling` | [`core_viewport_scaling.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_viewport_scaling.c) |
 | Core | `keyboard-testbed` | [`core_keyboard_testbed.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_keyboard_testbed.c) |
+| Core | `input-gestures-testbed` | [`core_input_gestures_testbed.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_input_gestures_testbed.c) |
 | Shapes | `basic-shapes` | [`shapes_basic_shapes.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_basic_shapes.c) |
 | Shapes | `bouncing-ball` | [`shapes_bouncing_ball.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_bouncing_ball.c) |
 | Shapes | `colors-palette` | [`shapes_colors_palette.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shapes/shapes_colors_palette.c) |
@@ -88,6 +89,7 @@ apply: Swift 6.1 or later, and on Linux the X11 and GL development headers.
 | Text | `words-alignment` | [`text_words_alignment.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_words_alignment.c) |
 | Text | `rectangle-bounds` | [`text_rectangle_bounds.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_rectangle_bounds.c) |
 | Text | `inline-styling` | [`text_inline_styling.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_inline_styling.c) |
+| Text | `strings-management` | [`text_strings_management.c`](https://github.com/raysan5/raylib/blob/6.0/examples/text/text_strings_management.c) |
 
 ## How Swift differs from raylib's C
 
@@ -122,6 +124,7 @@ with an example that shows each one.
 | `memcmp()` and `memcpy()` on structs | `==` on an `Equatable` struct, and plain assignment | `undo-redo` |
 | `localtime(&t)->tm_sec` | `localtime(&t).pointee.tm_sec`, with `import Foundation` | `clock-of-clocks`, `digital-clock` |
 | `TraceLog(LOG_INFO, "...", key)` | Not callable: Swift can't call C functions that take `...`. The ports `print()` instead | `keyboard-testbed`, `penrose-tile` |
+| A pointer into an array (`TextParticle *tp = &tps[i]`), passed with the array and a count | The element's index: read and write `tps[i]`, and pass the array `inout`. Its `count` replaces the separate count | `strings-management` |
 | A pointer into a `calloc`'d array | A Swift array, and an index (or `nil`) in place of the pointer | `simple-particles` |
 | `UpdateCamera(&camera, mode)` | The same: pass a `var` with `&` where raylib takes a pointer | `3d-camera-free` |
 

@@ -40,6 +40,7 @@ let examples: [(name: String, path: String)] = [
     ("undo-redo", "Sources/Core/UndoRedo"),
     ("viewport-scaling", "Sources/Core/ViewportScaling"),
     ("keyboard-testbed", "Sources/Core/KeyboardTestbed"),
+    ("input-gestures-testbed", "Sources/Core/InputGesturesTestbed"),
     ("basic-shapes", "Sources/Shapes/BasicShapes"),
     ("bouncing-ball", "Sources/Shapes/BouncingBall"),
     ("colors-palette", "Sources/Shapes/ColorsPalette"),
@@ -69,6 +70,7 @@ let examples: [(name: String, path: String)] = [
     ("words-alignment", "Sources/Text/WordsAlignment"),
     ("rectangle-bounds", "Sources/Text/RectangleBounds"),
     ("inline-styling", "Sources/Text/InlineStyling"),
+    ("strings-management", "Sources/Text/StringsManagement"),
 ]
 
 // A target's module name comes from its name, with characters a Swift identifier can't hold
