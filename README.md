@@ -26,6 +26,10 @@ apply: Swift 6.0 or later, and on Linux the X11 and GL development headers.
 | Category | Example | raylib original |
 | --- | --- | --- |
 | Core | `basic-window` | [`core_basic_window.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_basic_window.c) |
+| Core | `delta-time` | [`core_delta_time.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_delta_time.c) |
+| Core | `input-keys` | [`core_input_keys.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_input_keys.c) |
+| Core | `input-mouse` | [`core_input_mouse.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_input_mouse.c) |
+| Core | `input-mouse-wheel` | [`core_input_mouse_wheel.c`](https://github.com/raysan5/raylib/blob/6.0/examples/core/core_input_mouse_wheel.c) |
 
 ## Adding an example
 
