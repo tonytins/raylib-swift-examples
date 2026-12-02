@@ -167,6 +167,25 @@ A few examples depend on the platform or write files:
 | Models | `textured-cube` | [`models_textured_cube.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_textured_cube.c) |
 | Models | `waving-cubes` | [`models_waving_cubes.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_waving_cubes.c) |
 | Models | `yaw-pitch-roll` | [`models_yaw_pitch_roll.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_yaw_pitch_roll.c) |
+| Shaders | `ascii-rendering` | [`shaders_ascii_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_ascii_rendering.c) |
+| Shaders | `basic-lighting` | [`shaders_basic_lighting.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_basic_lighting.c) |
+| Shaders | `basic-pbr` | [`shaders_basic_pbr.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_basic_pbr.c) |
+| Shaders | `cel-shading` | [`shaders_cel_shading.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_cel_shading.c) |
+| Shaders | `custom-uniform` | [`shaders_custom_uniform.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_custom_uniform.c) |
+| Shaders | `deferred-rendering` | [`shaders_deferred_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_deferred_rendering.c) |
+| Shaders | `depth-rendering` | [`shaders_depth_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_depth_rendering.c) |
+| Shaders | `depth-writing` | [`shaders_depth_writing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_depth_writing.c) |
+| Shaders | `eratosthenes-sieve` | [`shaders_eratosthenes_sieve.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_eratosthenes_sieve.c) |
+| Shaders | `fog-rendering` | [`shaders_fog_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_fog_rendering.c) |
+| Shaders | `hot-reloading` | [`shaders_hot_reloading.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_hot_reloading.c) |
+| Shaders | `hybrid-rendering` | [`shaders_hybrid_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_hybrid_rendering.c) |
+| Shaders | `julia-set` | [`shaders_julia_set.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_julia_set.c) |
+| Shaders | `lightmap-rendering` | [`shaders_lightmap_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_lightmap_rendering.c) |
+| Shaders | `mandelbrot-set` | [`shaders_mandelbrot_set.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_mandelbrot_set.c) |
+| Shaders | `mesh-instancing` | [`shaders_mesh_instancing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_mesh_instancing.c) |
+| Shaders | `model-shader` | [`shaders_model_shader.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_model_shader.c) |
+| Shaders | `multi-sample2d` | [`shaders_multi_sample2d.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_multi_sample2d.c) |
+| Shaders | `normalmap-rendering` | [`shaders_normalmap_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/shaders/shaders_normalmap_rendering.c) |
 
 ## How Swift differs from raylib's C
 
@@ -233,6 +252,13 @@ with an example that shows each one.
 | `for (...; ...; boneCounter++)` with `continue` in the body | `defer { boneCounter += 1 }` at the top of the body, so the count still advances on `continue` | `animation-blend-custom` |
 | A builder that grows its own `MemAlloc()` buffers | A struct of Swift arrays, which grow by themselves and need no freeing | `decals` |
 | `break` inside an `if` inside a `switch` case | The same: an unlabeled `break` there leaves the `switch`, as in C | `decals` |
+| `LoadShader(0, path)` for the default vertex shader | `LoadShader(nil, path)`: the file names are C strings, and `nil` is the null pointer | `ascii-rendering`, `julia-set` |
+| `shader.locs[SHADER_LOC_VECTOR_VIEW] = GetShaderLocation(shader, "viewPos")` | `shader.locs[Int(ShaderLocationIndex.vectorView.rawValue)] = Int32(GetShaderLocation(shader, "viewPos"))`, and `Int(shader.locs[...])` to read one back: `locs` is a C `int *` | `basic-lighting`, `basic-pbr` |
+| `int` values sent with `SHADER_UNIFORM_INT` | `Int32` values: the shader reads 4 bytes, and Swift's `Int` is 8. A C `bool` sent that way becomes `var enabled: Int32 = light.enabled ? 1 : 0` | `mandelbrot-set`, `normalmap-rendering` |
+| `SetShaderValue(shader, loc, &camera.position.x, SHADER_UNIFORM_VEC3)` | `&camera.position`: Swift may pass a pointer to a copy of the one `Float`, so pass the whole `Vector3` | `fog-rendering` |
+| `SetShaderValue(shader, loc, (float[4]){ 0.1f, 0.1f, 0.1f, 1.0f }, SHADER_UNIFORM_VEC4)` | `[0.1, 0.1, 0.1, 1.0] as [Float]`: an array passes as a pointer to its elements | `basic-lighting`, `mesh-instancing` |
+| `Matrix *transforms = RL_CALLOC(n, sizeof(Matrix))` passed to `DrawMeshInstanced()` | A Swift array of `Matrix`, which needs no freeing | `mesh-instancing` |
+| `#if defined(PLATFORM_DESKTOP)` | The desktop branch only, since raylib-swift builds for desktop | `mandelbrot-set` |
 
 ## Resources
 
@@ -267,10 +293,13 @@ Some files are less clear-cut, going by raylib's license tables:
   `skybox.png` (models)
 - **No license yet:** the `.vox` models, which their author hasn't licensed (models)
 - **CC-BY-NC, no commercial use:** `scarfy.png`, `fudesumi.png` (textures); the castle and
-  turret models and their textures (models)
+  turret models and their textures (models); `fudesumi.png`, the barracks and watermill
+  models and their textures (shaders)
 - **Not listed at all:** `fudesumi.raw`, `scarfy_run.gif`, `booth.png`, `road.png`,
   `patterns.png` (textures); `skillbot.png`, `cesium_man.m3d`, `fez.vox`, and `character.obj` with its
-  texture, which the example credits to kenney.nl (models)
+  texture, which the example credits to kenney.nl (models); the old car model and textures,
+  which basic-pbr credits to Renafox, `plane.glb`, the road and tile textures, and
+  `cubicmap_atlas.png` (shaders)
 
 They're copied so the examples run as raylib ships them, and each example's `LICENSE.md`
 flags them under **Check before reusing**. Don't reuse them in your own work without
