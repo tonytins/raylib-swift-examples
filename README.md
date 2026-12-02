@@ -139,10 +139,14 @@ A few examples depend on the platform or write files:
 | Textures | `sprite-stacking` | [`textures_sprite_stacking.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_sprite_stacking.c) |
 | Textures | `textured-curve` | [`textures_textured_curve.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_textured_curve.c) |
 | Textures | `tiled-drawing` | [`textures_tiled_drawing.c`](https://github.com/raysan5/raylib/blob/6.0/examples/textures/textures_tiled_drawing.c) |
+| Models | `animation-blend-custom` | [`models_animation_blend_custom.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_animation_blend_custom.c) |
+| Models | `animation-gpu-skinning` | [`models_animation_gpu_skinning.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_animation_gpu_skinning.c) |
 | Models | `basic-voxel` | [`models_basic_voxel.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_basic_voxel.c) |
 | Models | `billboard-rendering` | [`models_billboard_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_billboard_rendering.c) |
+| Models | `bone-socket` | [`models_bone_socket.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_bone_socket.c) |
 | Models | `box-collisions` | [`models_box_collisions.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_box_collisions.c) |
 | Models | `cubicmap-rendering` | [`models_cubicmap_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_cubicmap_rendering.c) |
+| Models | `decals` | [`models_decals.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_decals.c) |
 | Models | `directional-billboard` | [`models_directional_billboard.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_directional_billboard.c) |
 | Models | `first-person-maze` | [`models_first_person_maze.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_first_person_maze.c) |
 | Models | `geometric-shapes` | [`models_geometric_shapes.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_geometric_shapes.c) |
@@ -151,11 +155,16 @@ A few examples depend on the platform or write files:
 | Models | `loading-gltf` | [`models_loading_gltf.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_loading_gltf.c) |
 | Models | `loading-iqm` | [`models_loading_iqm.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_loading_iqm.c) |
 | Models | `loading-m3d` | [`models_loading_m3d.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_loading_m3d.c) |
+| Models | `loading-vox` | [`models_loading_vox.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_loading_vox.c) |
 | Models | `mesh-generation` | [`models_mesh_generation.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_mesh_generation.c) |
 | Models | `mesh-picking` | [`models_mesh_picking.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_mesh_picking.c) |
 | Models | `orthographic-projection` | [`models_orthographic_projection.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_orthographic_projection.c) |
+| Models | `point-rendering` | [`models_point_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_point_rendering.c) |
+| Models | `rlgl-solar-system` | [`models_rlgl_solar_system.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_rlgl_solar_system.c) |
 | Models | `rotating-cube` | [`models_rotating_cube.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_rotating_cube.c) |
+| Models | `skybox-rendering` | [`models_skybox_rendering.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_skybox_rendering.c) |
 | Models | `tesseract-view` | [`models_tesseract_view.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_tesseract_view.c) |
+| Models | `textured-cube` | [`models_textured_cube.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_textured_cube.c) |
 | Models | `waving-cubes` | [`models_waving_cubes.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_waving_cubes.c) |
 | Models | `yaw-pitch-roll` | [`models_yaw_pitch_roll.c`](https://github.com/raysan5/raylib/blob/6.0/examples/models/models_yaw_pitch_roll.c) |
 
@@ -213,11 +222,17 @@ with an example that shows each one.
 | `MatrixPerspective(fovy*DEG2RAD, aspect, near, far)` | `Double(...)` around each argument: raymath takes `double` there, not `float` | `framebuffer-rendering` |
 | `model.materials[0].maps[MATERIAL_MAP_DIFFUSE]` | The same, with `let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)` at the top: the C name is a macro for another constant, which Swift can't see | `loading`, `mesh-generation` |
 | `GetMouseRay(position, camera)` | `GetScreenToWorldRay(position, camera)`: `GetMouseRay` is a macro for it, kept for older code | `basic-voxel` |
-| `TextFormat("%s", anim.name)` on a `char name[32]` | `AnimationName(anim)`, a small helper that reads the bytes up to the first zero: Swift imports a fixed-size C array as a tuple | `loading-gltf`, `loading-iqm` |
+| `TextFormat("%s", anim.name)` on a `char name[32]` | `AnimationName(anim)`, a small helper that reads the bytes up to the first zero: Swift imports a fixed-size C array as a tuple. `BoneName` does the same for bones | `loading-gltf`, `loading-iqm`, `bone-socket` |
 | `mesh.vertices = (float *)MemAlloc(...)` | Still `MemAlloc()`, bound to `Float`: raylib frees mesh data itself in `UnloadModel()`, so it can't be a Swift array | `mesh-generation` |
 | `#define FLT_MAX ...` | `Float.greatestFiniteMagnitude` | `mesh-picking` |
 | `(a == b) + (c == d)`, adding comparisons as ints | Count them: `[a == b, c == d].filter { $0 }.count`. A Swift `Bool` isn't a number | `tesseract-view` |
 | `bool voxels[N][N][N]` | Nested arrays, `Array(repeating: Array(repeating: Array(repeating: false, count: N), count: N), count: N)` | `basic-voxel` |
+| `rlCheckRenderBatchLimit(n)`, `RL_ATTACHMENT_DEPTH` | `rlCheckRenderBatchLimit(Int32(n))`, `Int32(RL_ATTACHMENT_DEPTH.rawValue)`: rlgl has no `Int` versions or Swift names, so it takes C's types as they are | `rlgl-solar-system`, `skybox-rendering` |
+| A long arithmetic expression written out in full | Split it up, here into a small helper function: Swift's type checker gives up on very long expressions that mix literals and functions | `rlgl-solar-system` |
+| `#include "rlights.h"` | The parts of `rlights.h` the example uses, ported into its `main.swift`: Swift can't include a C header with code in it | `loading-vox` |
+| `for (...; ...; boneCounter++)` with `continue` in the body | `defer { boneCounter += 1 }` at the top of the body, so the count still advances on `continue` | `animation-blend-custom` |
+| A builder that grows its own `MemAlloc()` buffers | A struct of Swift arrays, which grow by themselves and need no freeing | `decals` |
+| `break` inside an `if` inside a `switch` case | The same: an unlabeled `break` there leaves the `switch`, as in C | `decals` |
 
 ## Resources
 
@@ -248,11 +263,14 @@ licenses, redistributed as raylib does.
 
 Some files are less clear-cut, going by raylib's license tables:
 
-- **Unknown license:** `cat.png`, `parrots.png`, `ninepatch_button.png` (textures)
+- **Unknown license:** `cat.png`, `parrots.png`, `ninepatch_button.png` (textures);
+  `skybox.png` (models)
+- **No license yet:** the `.vox` models, which their author hasn't licensed (models)
 - **CC-BY-NC, no commercial use:** `scarfy.png`, `fudesumi.png` (textures); the castle and
   turret models and their textures (models)
 - **Not listed at all:** `fudesumi.raw`, `scarfy_run.gif`, `booth.png`, `road.png`,
-  `patterns.png` (textures); `skillbot.png`, `cesium_man.m3d` (models)
+  `patterns.png` (textures); `skillbot.png`, `cesium_man.m3d`, `fez.vox`, and `character.obj` with its
+  texture, which the example credits to kenney.nl (models)
 
 They're copied so the examples run as raylib ships them, and each example's `LICENSE.md`
 flags them under **Check before reusing**. Don't reuse them in your own work without

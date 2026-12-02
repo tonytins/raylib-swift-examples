@@ -132,6 +132,15 @@ let examples: [(name: String, path: String)] = [
     ("tesseract-view", "Sources/Models/TesseractView"),
     ("waving-cubes", "Sources/Models/WavingCubes"),
     ("yaw-pitch-roll", "Sources/Models/YawPitchRoll"),
+    ("animation-blend-custom", "Sources/Models/AnimationBlendCustom"),
+    ("animation-gpu-skinning", "Sources/Models/AnimationGPUSkinning"),
+    ("bone-socket", "Sources/Models/BoneSocket"),
+    ("decals", "Sources/Models/Decals"),
+    ("loading-vox", "Sources/Models/LoadingVOX"),
+    ("point-rendering", "Sources/Models/PointRendering"),
+    ("rlgl-solar-system", "Sources/Models/RLGLSolarSystem"),
+    ("skybox-rendering", "Sources/Models/SkyboxRendering"),
+    ("textured-cube", "Sources/Models/TexturedCube"),
 ]
 
 // A target's module name comes from its name, with characters a Swift identifier can't hold
@@ -188,6 +197,13 @@ let examplesWithResources: Set<String> = [
     "Sources/Models/MeshPicking",
     "Sources/Models/RotatingCube",
     "Sources/Models/YawPitchRoll",
+    "Sources/Models/AnimationBlendCustom",
+    "Sources/Models/AnimationGPUSkinning",
+    "Sources/Models/BoneSocket",
+    "Sources/Models/Decals",
+    "Sources/Models/LoadingVOX",
+    "Sources/Models/SkyboxRendering",
+    "Sources/Models/TexturedCube",
 ]
 
 func targetName(_ path: String) -> String {

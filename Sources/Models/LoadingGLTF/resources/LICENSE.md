@@ -11,4 +11,5 @@ for that folder.
 | models/gltf/robot.glb,<br>models/gltf/robot.blend | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | - |
 
 **Note:** raylib's row for `robot.glb` is missing its author column, so the CC0 link above sits
-where the author goes. The license is CC0; raylib doesn't name the author.
+where the author goes. `models/gltf/LICENSE`, copied from raylib, names the author: the model
+is by @Quaternius, under CC0.
