@@ -178,8 +178,7 @@ deferredShader.locs[Int(ShaderLocationIndex.vectorView.rawValue)] = Int32(GetSha
 // Initialize the G-buffer
 var gBuffer = GBuffer()
 gBuffer.framebufferId = rlLoadFramebuffer()
-// C's TraceLog() can't be called from Swift
-if gBuffer.framebufferId == 0 { print("WARNING: Failed to create framebufferId") }
+if gBuffer.framebufferId == 0 { TraceLog(.warning, "Failed to create framebufferId") }
 
 rlEnableFramebuffer(gBuffer.framebufferId)
 

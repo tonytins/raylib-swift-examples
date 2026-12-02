@@ -229,14 +229,12 @@ SetTargetFPS(60)
 while !WindowShouldClose() {  // Detect window close button or ESC key
     // Update
     //----------------------------------------------------------------------------------
-    // C logs these with TraceLog(), a variadic C function, which Swift can't call. print()
-    // writes the same line, without honoring SetTraceLogLevel().
     if let key = GetKeyPressed() {  // Get pressed keycode
-        print("INFO: KEYBOARD TESTBED: KEY PRESSED:    \(key.rawValue)")
+        TraceLog(.info, "KEYBOARD TESTBED: KEY PRESSED:    \(key.rawValue)")
     }
 
     if let ch = GetCharPressed() {  // Get pressed char for text input, using OS mapping
-        print("INFO: KEYBOARD TESTBED: CHAR PRESSED:   \(ch) (\(ch.value))")
+        TraceLog(.info, "KEYBOARD TESTBED: CHAR PRESSED:   \(ch) (\(ch.value))")
     }
     //----------------------------------------------------------------------------------
 

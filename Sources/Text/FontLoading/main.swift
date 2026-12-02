@@ -57,8 +57,7 @@ let fontBm = LoadFont(resourcePath("pixantiqua.fnt"))  // Requires "resources/pi
 
 // TTF font : Font data and atlas are generated directly from TTF
 // NOTE: We define a font base size of 32 pixels tall and up-to 250 characters
-// raylib-swift's Int overload takes a non-optional codepoints pointer, so passing nil
-// (C's 0, meaning the default characters) calls raylib's Int32 version.
+// nil codepoints (C's 0) loads the default characters.
 let fontTtf = LoadFontEx(resourcePath("pixantiqua.ttf"), 32, nil, 250)
 
 SetTextLineSpacing(16)  // Set line spacing for multiline text (when line breaks are included '\n')

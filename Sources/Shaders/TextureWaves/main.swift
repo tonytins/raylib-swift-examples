@@ -104,7 +104,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
         BeginShaderMode(shader)
 
             DrawTexture(texture, 0, 0, .white)
-            DrawTexture(texture, texture.width, 0, .white)
+            DrawTexture(texture, Int(texture.width), 0, .white)
 
         EndShaderMode()
 

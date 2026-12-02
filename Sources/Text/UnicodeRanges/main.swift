@@ -112,9 +112,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
         SetTextureFilter(font.texture, .bilinear)  // Set font atlas scale filter
     }
 
-    // KeyboardKey.zero is spelled out: a bare .zero could also be Int32.zero for raylib's
-    // C IsKeyPressed(Int32), so Swift can't choose.
-    if IsKeyPressed(KeyboardKey.zero) { unicodeRange = 0 }
+    if IsKeyPressed(.zero) { unicodeRange = 0 }
     else if IsKeyPressed(.one) { unicodeRange = 1 }
     else if IsKeyPressed(.two) { unicodeRange = 2 }
     else if IsKeyPressed(.three) { unicodeRange = 3 }

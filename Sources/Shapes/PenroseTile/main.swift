@@ -56,21 +56,20 @@ var turtleStack: [TurtleState] = []
 // use them are marked @MainActor too.
 //
 // C's stack is a fixed array with a top index; a Swift array's append() and popLast() do
-// the same, and C's size limit is kept. C warns with TraceLog(), a variadic C function,
-// which Swift can't call, so print() writes the same line.
+// the same, and C's size limit is kept.
 
 // Push turtle state for next step
 @MainActor
 func PushTurtleState(_ state: TurtleState) {
     if turtleStack.count < TURTLE_STACK_MAX_SIZE { turtleStack.append(state) }
-    else { print("WARNING: TURTLE STACK OVERFLOW!") }
+    else { TraceLog(.warning, "TURTLE STACK OVERFLOW!") }
 }
 
 // Pop turtle state step
 @MainActor
 func PopTurtleState() -> TurtleState {
     if let state = turtleStack.popLast() { return state }
-    else { print("WARNING: TURTLE STACK UNDERFLOW!") }
+    else { TraceLog(.warning, "TURTLE STACK UNDERFLOW!") }
 
     return TurtleState()
 }

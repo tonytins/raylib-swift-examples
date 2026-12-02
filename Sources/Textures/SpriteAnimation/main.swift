@@ -83,7 +83,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
         ClearBackground(.rayWhite)
 
         DrawTexture(scarfy, 15, 40, .white)
-        DrawRectangleLines(15, 40, scarfy.width, scarfy.height, .lime)
+        DrawRectangleLines(15, 40, Int(scarfy.width), Int(scarfy.height), .lime)
         DrawRectangleLines(15 + Int(frameRec.x), 40 + Int(frameRec.y), Int(frameRec.width), Int(frameRec.height), .red)
 
         DrawText("FRAME SPEED: ", 165, 210, 10, .darkGray)

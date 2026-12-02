@@ -150,8 +150,7 @@ for i in 0..<MAX_VOX_FILES {
     models[i] = LoadModel(voxFileNames[i])
     let t1: Double = GetTime()*1000.0
 
-    // C's TraceLog() can't be called from Swift
-    print("INFO: [\(voxFileNames[i])] Model file loaded in \(String(format: "%.3f", t1 - t0)) ms")
+    TraceLog(.info, "[\(voxFileNames[i])] Model file loaded in \(String(format: "%.3f", t1 - t0)) ms")
 
     // Compute model translation matrix to center model on draw position (0, 0 , 0)
     let bb: BoundingBox = GetModelBoundingBox(models[i])

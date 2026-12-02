@@ -121,7 +121,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 
 // De-Initialization
 //--------------------------------------------------------------------------------------
-UnloadModelAnimations(anims, animCount)  // Unload model animations data
+UnloadModelAnimations(anims, Int(animCount))  // Unload model animations data
 UnloadModel(model)  // Unload model
 
 CloseWindow()  // Close window and OpenGL context

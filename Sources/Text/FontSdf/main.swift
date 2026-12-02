@@ -52,9 +52,8 @@ guard let fileData = LoadFileData(resourcePath("anonymous_pro_bold.ttf"), &fileS
     fatalError("Couldn't read anonymous_pro_bold.ttf")
 }
 
-// The two fonts are built field by field, as in C. LoadFontData() takes raylib's Int32
-// version here: its type is a C int (FONT_DEFAULT or FONT_SDF), and raylib-swift's Int
-// overload takes non-optional codepoints, where C passes 0.
+// The two fonts are built field by field, as in C. nil codepoints (C's 0) generates the
+// default characters.
 
 // Default font generation from TTF font
 var fontDefault = Font()
@@ -63,7 +62,7 @@ fontDefault.glyphCount = 95
 
 // Loading font data from memory data
 // Parameters > font size: 16, no glyphs array provided (0), glyphs count: 95 (autogenerate chars array)
-fontDefault.glyphs = LoadFontData(fileData, fileSize, 16, nil, 95, Int32(FontType.default.rawValue), &fontDefault.glyphCount)
+fontDefault.glyphs = LoadFontData(fileData, Int(fileSize), 16, nil, 95, .default, &fontDefault.glyphCount)
 // Parameters > glyphs count: 95, font size: 16, glyphs padding in image: 4 px, pack method: 0 (default)
 var atlas = GenImageFontAtlas(fontDefault.glyphs, &fontDefault.recs, 95, 16, 4, 0)
 fontDefault.texture = LoadTextureFromImage(atlas)
@@ -74,7 +73,7 @@ var fontSDF = Font()
 fontSDF.baseSize = 16
 fontSDF.glyphCount = 95
 // Parameters > font size: 16, no glyphs array provided (0), glyphs count: 0 (defaults to 95)
-fontSDF.glyphs = LoadFontData(fileData, fileSize, 16, nil, 0, Int32(FontType.sdf.rawValue), &fontSDF.glyphCount)
+fontSDF.glyphs = LoadFontData(fileData, Int(fileSize), 16, nil, 0, .sdf, &fontSDF.glyphCount)
 // Parameters > glyphs count: 95, font size: 16, glyphs padding in image: 0 px, pack method: 1 (Skyline algorythm)
 atlas = GenImageFontAtlas(fontSDF.glyphs, &fontSDF.recs, 95, 16, 0, 1)
 fontSDF.texture = LoadTextureFromImage(atlas)

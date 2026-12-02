@@ -274,13 +274,13 @@ with an example that shows each one.
 | An array of function pointers | An array of functions, `[(inout Camera2D, ...) -> Void]` | `2d-camera-platformer` |
 | `memcmp()` and `memcpy()` on structs | `==` on an `Equatable` struct, and plain assignment | `undo-redo` |
 | `localtime(&t)->tm_sec` | `localtime(&t).pointee.tm_sec`, with `import Foundation` | `clock-of-clocks`, `digital-clock` |
-| `TraceLog(LOG_INFO, "...", key)` | Not callable: Swift can't call C functions that take `...`. The ports `print()` instead | `keyboard-testbed`, `penrose-tile` |
+| `TraceLog(LOG_INFO, "KEY PRESSED: %d", key)` | `TraceLog(.info, "KEY PRESSED: \(key)")`: Swift can't call C functions that take `...`, so raylib-swift's takes finished text | `keyboard-testbed`, `penrose-tile` |
 | A pointer into an array (`TextParticle *tp = &tps[i]`), passed with the array and a count | The element's index: read and write `tps[i]`, and pass the array `inout`. Its `count` replaces the separate count | `strings-management` |
 | `LoadFont("resources/pixantiqua.fnt")`, relative to the working directory | `LoadFont(resourcePath("pixantiqua.fnt"))`, where `resourcePath` looks the file up in `Bundle.module`. See [Resources](#resources) | `font-loading` |
-| `LoadFontEx(path, 32, 0, 250)`, with `0` for no codepoints | `LoadFontEx(path, 32, nil, 250)`, which calls raylib's `Int32` version: raylib-swift's `Int` version doesn't take `nil` yet | `font-loading`, `font-filters` |
+| `LoadFontEx(path, 32, 0, 250)`, with `0` for no codepoints | `LoadFontEx(path, 32, nil, 250)`: `nil` loads the default characters, as `0` does in C | `font-loading`, `font-filters` |
+| `LoadFontData(..., FONT_SDF, &count)` | `LoadFontData(..., .sdf, &count)` | `font-sdf` |
 | `#define GLSL_VERSION 330` on desktop, `100` elsewhere | `let GLSL_VERSION = 330`: raylib-swift builds for desktop only, so only the `glsl330` shaders are copied | `font-sdf`, `3d-drawing` |
 | `switch` cases that fall through | `fallthrough` at the end of each case that should | `unicode-ranges` |
-| `IsKeyPressed(KEY_ZERO)` | `IsKeyPressed(KeyboardKey.zero)`: a bare `.zero` could also be `Int32.zero` for raylib's C version | `unicode-ranges` |
 | A pointer into a `calloc`'d array | A Swift array, and an index (or `nil`) in place of the pointer | `simple-particles`, `fog-of-war`, `screen-buffer` |
 | `UpdateCamera(&camera, mode)` | The same: pass a `var` with `&` where raylib takes a pointer | `3d-camera-free` |
 | `Color *pixels = (Color *)MemAlloc(...)` | `MemAlloc(...)`, then `bindMemory(to: Color.self, capacity:)` to write the pixels as `Color`s; `Image(data:...)` takes the raw pointer | `raw-data` |

@@ -46,8 +46,7 @@ let msg = "Loaded Font"
 // NOTE: Textures/Fonts MUST be loaded after Window initialization (OpenGL context is required)
 
 // TTF Font loading with custom generation parameters
-// nil codepoints (C's 0) calls raylib's Int32 version: raylib-swift's Int overload takes a
-// non-optional pointer.
+// nil codepoints (C's 0) loads the default characters.
 var font = LoadFontEx(resourcePath("KAISG.ttf"), 96, nil, 0)
 
 // Generate mipmap levels to use trilinear filtering
@@ -94,9 +93,9 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
         let droppedFiles = LoadDroppedFiles()
 
         // NOTE: We only support first ttf file dropped
-        if IsFileExtension(droppedFiles.paths[0], ".ttf") {
+        if let path = droppedFiles.paths[0], IsFileExtension(path, ".ttf") {
             UnloadFont(font)
-            font = LoadFontEx(droppedFiles.paths[0], Int32(fontSize), nil, 0)
+            font = LoadFontEx(path, Int(fontSize), nil, 0)
         }
 
         UnloadDroppedFiles(droppedFiles)  // Unload filepaths from memory

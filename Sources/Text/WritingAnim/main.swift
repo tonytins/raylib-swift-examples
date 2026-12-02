@@ -48,7 +48,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 
         ClearBackground(.rayWhite)
 
-        DrawText(TextSubtext(message, 0, framesCounter/10), 210, 160, 20, .maroon)
+        DrawText(String(message.prefix(framesCounter/10)), 210, 160, 20, .maroon)
 
         DrawText("PRESS [ENTER] to RESTART!", 240, 260, 20, .lightGray)
         DrawText("HOLD [SPACE] to SPEED UP!", 239, 300, 20, .lightGray)

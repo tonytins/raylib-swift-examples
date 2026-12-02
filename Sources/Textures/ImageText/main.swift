@@ -40,8 +40,7 @@ InitWindow(screenWidth, screenHeight, "raylib [textures] example - image text")
 var parrots: Image = LoadImage(resourcePath("parrots.png"))  // Load image in CPU memory (RAM)
 
 // TTF Font loading with custom generation parameters
-// nil codepoints (C's 0) calls raylib's Int32 version: raylib-swift's Int overload takes a
-// non-optional pointer.
+// nil codepoints (C's 0) loads the default characters.
 let font = LoadFontEx(resourcePath("KAISG.ttf"), 64, nil, 0)
 
 // Draw over image using custom font

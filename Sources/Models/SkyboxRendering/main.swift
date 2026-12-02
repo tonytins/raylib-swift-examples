@@ -200,8 +200,7 @@ func GenTextureCubemap(_ shader: Shader, _ panorama: Texture2D, _ size: Int, _ f
     rlFramebufferAttach(fbo, cubemap.id, Int32(RL_ATTACHMENT_COLOR_CHANNEL0.rawValue), Int32(RL_ATTACHMENT_CUBEMAP_POSITIVE_X.rawValue), 0)
 
     // Check if framebuffer is complete with attachments (valid)
-    // C's TraceLog() can't be called from Swift
-    if rlFramebufferComplete(fbo) { print("INFO: FBO: [ID \(fbo)] Framebuffer object created successfully") }
+    if rlFramebufferComplete(fbo) { TraceLog(.info, "FBO: [ID \(fbo)] Framebuffer object created successfully") }
     //------------------------------------------------------------------------------------------
 
     // STEP 2: Draw to framebuffer

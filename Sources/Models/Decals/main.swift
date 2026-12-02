@@ -95,7 +95,7 @@ let decalMaterial: Material = LoadMaterialDefault()
 decalMaterial.maps[0].color = .yellow
 
 var decalImage: Image = LoadImage(resourcePath("raylib_logo.png"))
-ImageResizeNN(&decalImage, decalImage.width/4, decalImage.height/4)
+ImageResizeNN(&decalImage, Int(decalImage.width)/4, Int(decalImage.height)/4)
 let decalTexture: Texture = LoadTextureFromImage(decalImage)
 UnloadImage(decalImage)
 

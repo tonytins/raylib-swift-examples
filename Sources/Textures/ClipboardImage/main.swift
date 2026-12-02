@@ -62,7 +62,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
             collection[currentCollectionIndex].position = GetMousePosition()
             currentCollectionIndex += 1
             UnloadImage(image)
-        } else { print("INFO: IMAGE: Could not retrieve image from clipboard") }  // C's TraceLog() can't be called from Swift
+        } else { TraceLog(.info, "IMAGE: Could not retrieve image from clipboard") }
     }
     //----------------------------------------------------------------------------------
 

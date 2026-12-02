@@ -142,14 +142,12 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
         let droppedFiles = LoadDroppedFiles()
 
         // NOTE: We only support first ttf file dropped
-        // LoadFontEx() takes nil codepoints, so it calls raylib's Int32 version: raylib-swift's
-        // Int overload takes a non-optional pointer.
-        if IsFileExtension(droppedFiles.paths[0], ".ttf") {
+        if let path = droppedFiles.paths[0], IsFileExtension(path, ".ttf") {
             UnloadFont(font)
-            font = LoadFontEx(droppedFiles.paths[0], Int32(fontSize), nil, 0)
-        } else if IsFileExtension(droppedFiles.paths[0], ".fnt") {
+            font = LoadFontEx(path, Int(fontSize), nil, 0)
+        } else if let path = droppedFiles.paths[0], IsFileExtension(path, ".fnt") {
             UnloadFont(font)
-            font = LoadFont(droppedFiles.paths[0])
+            font = LoadFont(path)
             fontSize = Float(font.baseSize)
         }
 

@@ -178,7 +178,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 
 // De-Initialization
 //--------------------------------------------------------------------------------------
-UnloadModelAnimations(modelAnimations, animsCount)
+UnloadModelAnimations(modelAnimations, Int(animsCount))
 UnloadModel(characterModel)  // Unload character model and meshes/material
 
 // Unload equipment model and meshes/material
