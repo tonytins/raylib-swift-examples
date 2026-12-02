@@ -1,0 +1,15 @@
+{
+  "originHash" : "0ba1387a89430ecf318f29d00c8ca3ffb8dde15fabd27aedd5f10a59383b7c5f",
+  "pins" : [
+    {
+      "identity" : "raylib-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/tonytins/raylib-swift",
+      "state" : {
+        "branch" : "main",
+        "revision" : "be507def5025411531c28b726a713aa71b6c7ad8"
+      }
+    }
+  ],
+  "version" : 3
+}

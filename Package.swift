@@ -35,9 +35,8 @@ let examples: [(name: String, path: String)] = [
 let package = Package(
     name: "raylib-swift-examples",
     dependencies: [
-        // Built against the raylib-swift checkout this repo lives in while it's developed
-        // there. Switches to the GitHub URL when it moves to its own repository.
-        .package(path: ".."),
+        // Tracks main so the examples follow raylib-swift's quarterly raylib updates.
+        .package(url: "https://github.com/tonytins/raylib-swift", branch: "main"),
     ],
     targets: examples.map { example in
         .executableTarget(
