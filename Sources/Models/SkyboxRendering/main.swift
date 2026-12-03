@@ -133,7 +133,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
                     UnloadImage(image)
                 }
 
-                skyboxFileName = String(cString: droppedFiles.paths[0]!)
+                skyboxFileName = droppedFiles.strings[0]
             }
         }
 
@@ -160,8 +160,8 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 
         EndMode3D()
 
-        if useHDR { DrawText("Panorama image from hdrihaven.com: \(String(cString: GetFileName(skyboxFileName)))", 10, GetScreenHeight() - 20, 10, .black) }
-        else { DrawText(": \(String(cString: GetFileName(skyboxFileName)))", 10, GetScreenHeight() - 20, 10, .black) }
+        if useHDR { DrawText("Panorama image from hdrihaven.com: \(GetFileName(skyboxFileName))", 10, GetScreenHeight() - 20, 10, .black) }
+        else { DrawText(": \(GetFileName(skyboxFileName))", 10, GetScreenHeight() - 20, 10, .black) }
 
         DrawFPS(10, 10)
 

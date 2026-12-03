@@ -61,10 +61,9 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
     // Rebuild monitors array every frame
     monitorCount = GetMonitorCount()
     for i in 0..<monitorCount {
-        // GetMonitorName() returns a C string, copied here into a Swift String.
         monitors[i] = MonitorInfo(
             position: GetMonitorPosition(i),
-            name: GetMonitorName(i).map { String(cString: $0) } ?? "",
+            name: GetMonitorName(i),
             width: GetMonitorWidth(i),
             height: GetMonitorHeight(i),
             physicalWidth: GetMonitorPhysicalWidth(i),

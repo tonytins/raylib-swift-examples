@@ -266,8 +266,7 @@ with an example that shows each one.
 | `float dx = 0, dy = 0;` | `var dx: Float = 0, dy: Float = 0`: in Swift the type covers only the first name, and the rest would be `Double` | `following-eyes` |
 | `int currentGesture = GetGestureDetected()` | `currentGesture = GetGestureDetected()`, a `Gesture` set of flags | `input-gestures` |
 | `int key = GetCharPressed(); while (key > 0) { ...; key = GetCharPressed(); }` | `while let key = GetCharPressed() { ... }`: it returns `Unicode.Scalar?`, `nil` once the queue is empty; `GetKeyPressed()` returns `KeyboardKey?` the same way | `input-box`, `keyboard-testbed` |
-| `TextSubtext("raylib", 0, count)` | `String("raylib".prefix(count))`: raylib's text functions return C pointers, and Swift's `String` does the same job | `logo-raylib-anim` |
-| `TextCopy(filePaths[i], droppedFiles.paths[i])` | `String(cString: droppedFiles.paths[i]!)`, copied before `UnloadDroppedFiles` frees it | `drop-files` |
+| `TextCopy(filePaths[i], droppedFiles.paths[i])` | `for path in droppedFiles.strings`: copies that outlive `UnloadDroppedFiles` | `drop-files` |
 | `void UpdatePlayer(Player *player)`, called with `&player` | `func UpdatePlayer(_ player: inout Player)`, called with `&player` | `2d-camera-platformer`, `digital-clock` |
 | `static` globals that functions read and write | Top-level `var`s, with `@MainActor` on the functions that use them: Swift 6 puts `main.swift`'s top-level variables on the main actor | `input-actions`, `3d-camera-fps` |
 | A `static` local that keeps its value between calls | A global `var` next to the function, since Swift functions have no static locals | `2d-camera-platformer` |
@@ -295,7 +294,7 @@ with an example that shows each one.
 | `MatrixPerspective(fovy*DEG2RAD, aspect, near, far)` | `Double(...)` around each argument: raymath takes `double` there, not `float` | `framebuffer-rendering` |
 | `model.materials[0].maps[MATERIAL_MAP_DIFFUSE]` | The same, with `let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)` at the top: the C name is a macro for another constant, which Swift can't see | `loading`, `mesh-generation` |
 | `GetMouseRay(position, camera)` | `GetScreenToWorldRay(position, camera)`: `GetMouseRay` is a macro for it, kept for older code | `basic-voxel` |
-| `TextFormat("%s", anim.name)` on a `char name[32]` | `AnimationName(anim)`, a small helper that reads the bytes up to the first zero: Swift imports a fixed-size C array as a tuple. `BoneName` does the same for bones | `loading-gltf`, `loading-iqm`, `bone-socket` |
+| `TextFormat("%s", anim.name)` on a `char name[32]` | `"\(anim.name)"`: raylib-swift reads the array as a `String`, and `bone.name` too | `loading-gltf`, `loading-iqm`, `bone-socket` |
 | `mesh.vertices = (float *)MemAlloc(...)` | Still `MemAlloc()`, bound to `Float`: raylib frees mesh data itself in `UnloadModel()`, so it can't be a Swift array | `mesh-generation` |
 | `#define FLT_MAX ...` | `Float.greatestFiniteMagnitude` | `mesh-picking` |
 | `(a == b) + (c == d)`, adding comparisons as ints | Count them: `[a == b, c == d].filter { $0 }.count`. A Swift `Bool` isn't a number | `tesseract-view` |

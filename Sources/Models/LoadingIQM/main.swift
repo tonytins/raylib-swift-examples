@@ -36,11 +36,6 @@ func resourcePath(_ name: String) -> String {
     return url.path
 }
 
-// A ModelAnimation's name is a C char[32], which Swift imports as a tuple of 32 CChars
-func AnimationName(_ animation: ModelAnimation) -> String {
-    withUnsafeBytes(of: animation.name) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
-}
-
 // raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
 // A material's maps are a C array, indexed by the enum's raw value
 let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
@@ -105,7 +100,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 
         EndMode3D()
 
-        DrawText("Current animation: \(AnimationName(anims[animIndex]))", 10, 10, 20, .maroon)
+        DrawText("Current animation: \(anims[animIndex].name)", 10, 10, 20, .maroon)
         DrawText("(c) Guy IQM 3D model by @culacant", screenWidth - 200, screenHeight - 20, 10, .gray)
 
     EndDrawing()

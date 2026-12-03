@@ -43,10 +43,9 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
     if IsFileDropped() {
         let droppedFiles = LoadDroppedFiles()
 
-        // paths is a C array of C strings, so each one is copied into a Swift String
-        // before UnloadDroppedFiles() frees them. raylib fills every entry below count.
-        for i in 0..<Int(droppedFiles.count) where filePaths.count < MAX_FILEPATH_RECORDED - 1 {
-            filePaths.append(String(cString: droppedFiles.paths[i]!))
+        // strings copies the paths, so they outlive UnloadDroppedFiles().
+        for path in droppedFiles.strings where filePaths.count < MAX_FILEPATH_RECORDED - 1 {
+            filePaths.append(path)
         }
 
         UnloadDroppedFiles(droppedFiles)  // Unload filepaths from memory

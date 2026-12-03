@@ -109,13 +109,12 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
     }
 
     // Reset using TextTo* functions
-    // They return raylib's own static buffer, which is never NULL, so the unwraps are safe.
     if IsKeyPressed(.one) { PrepareFirstTextParticle("raylib => fun videogames programming!", &textParticles) }
-    if IsKeyPressed(.two) { PrepareFirstTextParticle(String(cString: TextToUpper("raylib => fun videogames programming!")!), &textParticles) }
-    if IsKeyPressed(.three) { PrepareFirstTextParticle(String(cString: TextToLower("raylib => fun videogames programming!")!), &textParticles) }
-    if IsKeyPressed(.four) { PrepareFirstTextParticle(String(cString: TextToPascal("raylib_fun_videogames_programming")!), &textParticles) }
-    if IsKeyPressed(.five) { PrepareFirstTextParticle(String(cString: TextToSnake("RaylibFunVideogamesProgramming")!), &textParticles) }
-    if IsKeyPressed(.six) { PrepareFirstTextParticle(String(cString: TextToCamel("raylib_fun_videogames_programming")!), &textParticles) }
+    if IsKeyPressed(.two) { PrepareFirstTextParticle(TextToUpper("raylib => fun videogames programming!"), &textParticles) }
+    if IsKeyPressed(.three) { PrepareFirstTextParticle(TextToLower("raylib => fun videogames programming!"), &textParticles) }
+    if IsKeyPressed(.four) { PrepareFirstTextParticle(TextToPascal("raylib_fun_videogames_programming"), &textParticles) }
+    if IsKeyPressed(.five) { PrepareFirstTextParticle(TextToSnake("RaylibFunVideogamesProgramming"), &textParticles) }
+    if IsKeyPressed(.six) { PrepareFirstTextParticle(TextToCamel("raylib_fun_videogames_programming"), &textParticles) }
 
     // Slice by char pressed only when we have one text particle
     if let charPressed = GetCharPressed(), ("A"..."z").contains(charPressed), textParticles.count == 1 {

@@ -32,11 +32,6 @@ func resourcePath(_ name: String) -> String {
     return url.path
 }
 
-// A bone's name is a C char[32], which Swift imports as a tuple of 32 CChars
-func BoneName(_ bone: BoneInfo) -> String {
-    withUnsafeBytes(of: bone.name) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
-}
-
 let BONE_SOCKETS = 3
 let BONE_SOCKET_HAT = 0
 let BONE_SOCKET_HAND_R = 1
@@ -81,17 +76,17 @@ var boneSocketIndex: [Int] = [-1, -1, -1]
 
 // Search bones for sockets
 for i in 0..<Int(characterModel.skeleton.boneCount) {
-    if BoneName(characterModel.skeleton.bones[i]) == "socket_hat" {
+    if characterModel.skeleton.bones[i].name == "socket_hat" {
         boneSocketIndex[BONE_SOCKET_HAT] = i
         continue
     }
 
-    if BoneName(characterModel.skeleton.bones[i]) == "socket_hand_R" {
+    if characterModel.skeleton.bones[i].name == "socket_hand_R" {
         boneSocketIndex[BONE_SOCKET_HAND_R] = i
         continue
     }
 
-    if BoneName(characterModel.skeleton.bones[i]) == "socket_hand_L" {
+    if characterModel.skeleton.bones[i].name == "socket_hand_L" {
         boneSocketIndex[BONE_SOCKET_HAND_L] = i
         continue
     }

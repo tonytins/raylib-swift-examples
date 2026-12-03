@@ -46,11 +46,6 @@ func resourcePath(_ name: String) -> String {
 // only, so only the glsl330 shaders are copied.
 let GLSL_VERSION = 330
 
-// A ModelAnimation's or bone's name is a C char[32], which Swift imports as a tuple of 32 CChars
-func NameString<T>(_ name: T) -> String {
-    withUnsafeBytes(of: name) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
-}
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -141,8 +136,8 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
         EndMode3D()
 
         // Draw UI
-        DrawText("ANIM 0: \(NameString(anim0.name))", 10, 10, 20, .gray)
-        DrawText("ANIM 1: \(NameString(anim1.name))", 10, 40, 20, .gray)
+        DrawText("ANIM 0: \(anim0.name)", 10, 10, 20, .gray)
+        DrawText("ANIM 1: \(anim1.name)", 10, 40, 20, .gray)
         DrawText("[SPACE] Toggle blending mode: \(upperBodyBlend ? "Upper/Lower Body Blending" : "Uniform Blending")",
             10, GetScreenHeight() - 30, 20, .darkGray)
 
@@ -212,7 +207,7 @@ func UpdateModelAnimationBones(_ model: Model, _ anim0: ModelAnimation, _ frame0
 
         // If upper body blending is enabled, use different blend factors for upper vs lower body
         if upperBodyBlend {
-            let isUpperBody = IsUpperBodyBone(NameString(model.skeleton.bones[boneIndex].name))
+            let isUpperBody = IsUpperBodyBone(model.skeleton.bones[boneIndex].name)
 
             // Upper body: use anim1 (attack), Lower body: use anim0 (walk)
             // blend = 0.0 means full anim0 (walk), 1.0 means full anim1 (attack)

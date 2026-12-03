@@ -257,7 +257,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
         DrawText("- MOUSE LEFT BUTTON: CYCLE VOX MODELS", 20, 50, 10, .blue)
         DrawText("- MOUSE MIDDLE BUTTON: ZOOM OR ROTATE CAMERA", 20, 70, 10, .blue)
         DrawText("- UP-DOWN-LEFT-RIGHT KEYS: MOVE CAMERA", 20, 90, 10, .blue)
-        DrawText("VOX model file: \(String(cString: GetFileName(voxFileNames[currentModel])))", 10, 10, 20, .gray)
+        DrawText("VOX model file: \(GetFileName(voxFileNames[currentModel]))", 10, 10, 20, .gray)
 
     EndDrawing()
     //----------------------------------------------------------------------------------

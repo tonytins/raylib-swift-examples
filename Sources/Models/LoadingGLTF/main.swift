@@ -37,11 +37,6 @@ func resourcePath(_ name: String) -> String {
     return url.path
 }
 
-// A ModelAnimation's name is a C char[32], which Swift imports as a tuple of 32 CChars
-func AnimationName(_ animation: ModelAnimation) -> String {
-    withUnsafeBytes(of: animation.name) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
-}
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -104,7 +99,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 
         EndMode3D()
 
-        DrawText("Current animation: \(AnimationName(anims[animIndex]))", 10, 40, 20, .maroon)
+        DrawText("Current animation: \(anims[animIndex].name)", 10, 40, 20, .maroon)
         DrawText("Use the LEFT/RIGHT keys to switch animation", 10, 10, 20, .gray)
 
     EndDrawing()
