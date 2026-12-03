@@ -68,7 +68,7 @@ for y in 0..<imHeight {
 // Load pixels data into an image structure and create texture
 // NOTE: We can assign pixels directly to data because Color is R8G8B8A8
 // data structure defining that pixelformat, format must be set properly
-let checkedIm = Image(data: memory, width: Int32(imWidth), height: Int32(imHeight), mipmaps: 1, format: .uncompressedR8g8b8a8)
+let checkedIm = Image(data: memory, width: imWidth, height: imHeight, mipmaps: 1, format: .uncompressedR8g8b8a8)
 
 var checked: Texture2D = LoadTextureFromImage(checkedIm)
 UnloadImage(checkedIm)  // Unload CPU (RAM) image data (pixels)

@@ -167,15 +167,15 @@ func LoadRenderTextureDepthTex(_ width: Int, _ height: Int) -> RenderTexture2D {
 
         // Create color texture (default to RGBA)
         target.texture.id = rlLoadTexture(nil, Int32(width), Int32(height), Int32(PixelFormat.uncompressedR8g8b8a8.rawValue), 1)
-        target.texture.width = Int32(width)
-        target.texture.height = Int32(height)
+        target.texture.width = width
+        target.texture.height = height
         target.texture.format = .uncompressedR8g8b8a8
         target.texture.mipmaps = 1
 
         // Create depth texture buffer (instead of raylib default renderbuffer)
         target.depth.id = rlLoadTextureDepth(Int32(width), Int32(height), false)
-        target.depth.width = Int32(width)
-        target.depth.height = Int32(height)
+        target.depth.width = width
+        target.depth.height = height
         // DEPTH_COMPONENT_24BIT? format is a PixelFormat in Swift,
         // and a C enum takes any raw value
         target.depth.format = PixelFormat(rawValue: 19)!

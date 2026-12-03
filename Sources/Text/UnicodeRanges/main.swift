@@ -176,7 +176,7 @@ func AddCodepointRange(_ font: inout Font, _ fontPath: String, _ start: Int32, _
     // add them to existing font, regenerating font image and texture
 
     // Get current codepoint list
-    var updatedCodepoints = (0..<Int(font.glyphCount)).map { font.glyphs[$0].value }
+    var updatedCodepoints = (0..<font.glyphCount).map { Int32(font.glyphs[$0].value) }
 
     // Add new codepoints to list (provided range)
     updatedCodepoints.append(contentsOf: start...stop)

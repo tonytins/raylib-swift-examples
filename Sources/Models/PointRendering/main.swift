@@ -129,7 +129,7 @@ func GenMeshPoints(_ numPoints: Int) -> Mesh {
           let colors = MemAlloc(numPoints*4*MemoryLayout<UInt8>.stride) else { fatalError("MemAlloc failed") }
     var mesh = Mesh()
     mesh.triangleCount = 1
-    mesh.vertexCount = Int32(numPoints)
+    mesh.vertexCount = numPoints
     mesh.vertices = vertices.bindMemory(to: Float.self, capacity: numPoints*3)
     mesh.colors = colors.bindMemory(to: UInt8.self, capacity: numPoints*4)
 

@@ -278,8 +278,8 @@ func BuildMesh(_ mb: MeshBuilder) -> Mesh {
 
     // raylib frees mesh data itself in UnloadModel(), so it comes from MemAlloc(), not Swift arrays
     var outMesh = Mesh()
-    outMesh.vertexCount = Int32(vertexCount)
-    outMesh.triangleCount = Int32(vertexCount/3)
+    outMesh.vertexCount = vertexCount
+    outMesh.triangleCount = vertexCount/3
     guard let vertices = MemAlloc(vertexCount*3*MemoryLayout<Float>.stride) else { fatalError("MemAlloc failed") }
     outMesh.vertices = vertices.bindMemory(to: Float.self, capacity: vertexCount*3)
     if !mb.uvs.isEmpty {

@@ -263,8 +263,8 @@ func GenTextureCubemap(_ shader: Shader, _ panorama: Texture2D, _ size: Int, _ f
     rlEnableBackfaceCulling()
     //------------------------------------------------------------------------------------------
 
-    cubemap.width = size
-    cubemap.height = size
+    cubemap.width = Int(size)
+    cubemap.height = Int(size)
     cubemap.mipmaps = 1
     cubemap.format = format
 

@@ -21,7 +21,8 @@ one keeps its prefix: `textures_logo_raylib` is `textures-logo-raylib`, next to 
 `logo-raylib`. The source is in `Sources/<Category>/<Name>/`.
 
 raylib-swift's [requirements](https://github.com/tonytins/raylib-swift#requirements)
-apply: Swift 6.1 or later, and on Linux the X11 and GL development headers.
+apply: Swift 6.1 or later, macOS 15 or later on a Mac, and on Linux the X11 and GL
+development headers.
 
 A few examples depend on the platform or write files:
 
@@ -286,7 +287,8 @@ with an example that shows each one.
 | `(NPatchInfo){ source, 0, 0, 0, 0, NPATCH_NINE_PATCH }` | `NPatchInfo(source: ..., left: 0, top: 0, right: 0, bottom: 0, layout: .ninePatch)`, with every field labeled | `npatch-drawing` |
 | `blendMode++` on a `BlendMode` | Stepped through its raw value, `BlendMode(rawValue: blendMode.rawValue + 1)!` | `blend-modes` |
 | `i = MAX_PARTICLES` to leave a `for` loop | `break` | `particles-blending` |
-| `texture.width` in an `int` expression | `Int(texture.width)` or `Float(texture.width)`: a texture's size is `Int32`, and mixing it with `Int` or `Float` doesn't compile | `srcrec-dstrec`, `background-scrolling` |
+| `texture.width` in a `float` expression | `Float(texture.width)`: size and count fields are `Int`, and mixing `Int` with `Float` doesn't compile | `srcrec-dstrec`, `background-scrolling` |
+| `&font.glyphCount` passed to an `int *` | `&font.glyphCountRawValue`: the `Int` field is a Swift property, so the C field takes its place | `font-sdf` |
 | `float *kernel` with a separate size | `inout [Float]`, called with `&kernel` | `image-kernel` |
 | A `Vector2 *` that points at whichever of several globals is selected | An enum naming the selected one, and a function that changes it | `textured-curve` |
 | `int frames; LoadImageAnim(path, &frames)` | `var frames: Int32 = 0`: a C `int *` takes a pointer to an `Int32` | `gif-player`, `loading-gltf` |

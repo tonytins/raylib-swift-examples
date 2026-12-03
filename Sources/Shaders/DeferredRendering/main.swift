@@ -146,8 +146,8 @@ enum DeferredMode {
 func GBufferTexture(_ id: UInt32, _ width: Int, _ height: Int) -> Texture2D {
     var texture = Texture2D()
     texture.id = id
-    texture.width = Int32(width)
-    texture.height = Int32(height)
+    texture.width = width
+    texture.height = height
     return texture
 }
 

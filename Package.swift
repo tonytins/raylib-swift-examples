@@ -276,6 +276,8 @@ func targetName(_ path: String) -> String {
 
 let package = Package(
     name: "raylib-swift-examples",
+    // raylib-swift needs macOS 15.
+    platforms: [.macOS(.v15)],
     products: examples.map { example in
         .executable(name: example.name, targets: [targetName(example.path)])
     },
