@@ -30,10 +30,6 @@ func resourcePath(_ name: String) -> String {
     return url.path
 }
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-// A material's maps are a C array, indexed by the enum's raw value
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -57,7 +53,7 @@ let model: Model = LoadModelFromMesh(mesh)
 
 // NOTE: By default each cube is mapped to one part of texture atlas
 let texture: Texture2D = LoadTexture(resourcePath("cubicmap_atlas.png"))  // Load map texture
-model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture  // Set map diffuse texture
+model.materials[0].maps[.diffuse].texture = texture  // Set map diffuse texture
 
 var mapPosition = Vector3(x: -16.0, y: 0.0, z: -8.0)  // Set model position
 

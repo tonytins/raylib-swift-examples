@@ -119,9 +119,6 @@ let GLSL_VERSION = 330
 
 let MAX_INSTANCES = 10000
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -157,8 +154,8 @@ for i in 0..<MAX_INSTANCES {
 // Load lighting shader
 let shader: Shader = LoadShader(resourcePath("shaders/glsl\(GLSL_VERSION)/lighting_instancing.vs"), resourcePath("shaders/glsl\(GLSL_VERSION)/lighting.fs"))
 // Get shader locations
-shader.locs[Int(ShaderLocationIndex.matrixMvp.rawValue)] = Int32(GetShaderLocation(shader, "mvp"))
-shader.locs[Int(ShaderLocationIndex.vectorView.rawValue)] = Int32(GetShaderLocation(shader, "viewPos"))
+shader[.matrixMvp] = GetShaderLocation(shader, "mvp")
+shader[.vectorView] = GetShaderLocation(shader, "viewPos")
 
 // Set shader value: ambient light level
 let ambientLoc: Int = GetShaderLocation(shader, "ambient")
@@ -171,13 +168,13 @@ _ = CreateLight(.directional, Vector3(x: 50.0, y: 50.0, z: 0.0), Vector3Zero(), 
 // to be used on mesh drawing with DrawMeshInstanced()
 var matInstances: Material = LoadMaterialDefault()
 matInstances.shader = shader
-matInstances.maps[MATERIAL_MAP_DIFFUSE].color = Color.red
+matInstances.maps[.diffuse].color = Color.red
 
 // Load default material (using raylib intenral default shader) for non-instanced mesh drawing
 // WARNING: Default shader enables vertex color attribute BUT GenMeshCube() does not generate vertex colors, so,
 // when drawing the color attribute is disabled and a default color value is provided as input for thevertex attribute
 let matDefault: Material = LoadMaterialDefault()
-matDefault.maps[MATERIAL_MAP_DIFFUSE].color = Color.blue
+matDefault.maps[.diffuse].color = Color.blue
 
 SetTargetFPS(60)  // Set our game to run at 60 frames-per-second
 //--------------------------------------------------------------------------------------
@@ -190,7 +187,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 
     // Update the light shader with the camera view position
     let cameraPos: [Float] = [camera.position.x, camera.position.y, camera.position.z]
-    SetShaderValue(shader, Int(shader.locs[Int(ShaderLocationIndex.vectorView.rawValue)]), cameraPos, .vec3)
+    SetShaderValue(shader, shader[.vectorView], cameraPos, .vec3)
     //----------------------------------------------------------------------------------
 
     // Draw

@@ -30,10 +30,6 @@ func resourcePath(_ name: String) -> String {
     return url.path
 }
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-// A material's maps are a C array, indexed by the enum's raw value
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -55,7 +51,7 @@ let texture: Texture2D = LoadTextureFromImage(image)  // Convert image to textur
 let mesh: Mesh = GenMeshHeightmap(image, Vector3(x: 16, y: 8, z: 16))  // Generate heightmap mesh (RAM and VRAM)
 let model: Model = LoadModelFromMesh(mesh)  // Load model from generated mesh
 
-model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture  // Set map diffuse texture
+model.materials[0].maps[.diffuse].texture = texture  // Set map diffuse texture
 var mapPosition = Vector3(x: -8.0, y: 0.0, z: -8.0)  // Define model position
 
 UnloadImage(image)  // Unload heightmap image from RAM, already uploaded to VRAM

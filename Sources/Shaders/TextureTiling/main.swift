@@ -39,9 +39,6 @@ func resourcePath(_ name: String) -> String {
 // only, so only the glsl330 shaders are copied.
 let GLSL_VERSION = 330
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -63,7 +60,7 @@ let model: Model = LoadModelFromMesh(cube)
 
 // Load a texture and assign to cube model
 let texture: Texture2D = LoadTexture(resourcePath("cubicmap_atlas.png"))
-model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture
+model.materials[0].maps[.diffuse].texture = texture
 
 // Set the texture tiling using a shader
 let tiling: [Float] = [3.0, 3.0]

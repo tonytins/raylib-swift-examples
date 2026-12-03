@@ -98,20 +98,20 @@ camera.projection = .perspective  // Camera projection type
 
 // Load PBR shader and setup all required locations
 let shader: Shader = LoadShader(resourcePath("shaders/glsl\(GLSL_VERSION)/pbr.vs"), resourcePath("shaders/glsl\(GLSL_VERSION)/pbr.fs"))
-shader.locs[Int(ShaderLocationIndex.mapAlbedo.rawValue)] = Int32(GetShaderLocation(shader, "albedoMap"))
+shader[.mapAlbedo] = GetShaderLocation(shader, "albedoMap")
 // WARNING: Metalness, roughness, and ambient occlusion are all packed into a MRA texture
 // They are passed as to the SHADER_LOC_MAP_METALNESS location for convenience,
 // shader already takes care of it accordingly
-shader.locs[Int(ShaderLocationIndex.mapMetalness.rawValue)] = Int32(GetShaderLocation(shader, "mraMap"))
-shader.locs[Int(ShaderLocationIndex.mapNormal.rawValue)] = Int32(GetShaderLocation(shader, "normalMap"))
+shader[.mapMetalness] = GetShaderLocation(shader, "mraMap")
+shader[.mapNormal] = GetShaderLocation(shader, "normalMap")
 // WARNING: Similar to the MRA map, the emissive map packs different information
 // into a single texture: it stores height and emission data
 // It is binded to SHADER_LOC_MAP_EMISSION location an properly processed on shader
-shader.locs[Int(ShaderLocationIndex.mapEmission.rawValue)] = Int32(GetShaderLocation(shader, "emissiveMap"))
-shader.locs[Int(ShaderLocationIndex.colorDiffuse.rawValue)] = Int32(GetShaderLocation(shader, "albedoColor"))
+shader[.mapEmission] = GetShaderLocation(shader, "emissiveMap")
+shader[.colorDiffuse] = GetShaderLocation(shader, "albedoColor")
 
 // Setup additional required shader locations, including lights data
-shader.locs[Int(ShaderLocationIndex.vectorView.rawValue)] = Int32(GetShaderLocation(shader, "viewPos"))
+shader[.vectorView] = GetShaderLocation(shader, "viewPos")
 let lightCountLoc: Int = GetShaderLocation(shader, "numOfLights")
 var maxLightCount = Int32(MAX_LIGHTS)
 SetShaderValue(shader, lightCountLoc, &maxLightCount, .int)
@@ -141,17 +141,17 @@ var car: Model = LoadModel(resourcePath("models/old_car_new.glb"))
 car.materials[0].shader = shader
 
 // Setup materials[0].maps default parameters
-car.materials[0].maps[Int(MaterialMapIndex.albedo.rawValue)].color = Color.white
-car.materials[0].maps[Int(MaterialMapIndex.metalness.rawValue)].value = 1.0
-car.materials[0].maps[Int(MaterialMapIndex.roughness.rawValue)].value = 0.0
-car.materials[0].maps[Int(MaterialMapIndex.occlusion.rawValue)].value = 1.0
-car.materials[0].maps[Int(MaterialMapIndex.emission.rawValue)].color = Color(r: 255, g: 162, b: 0, a: 255)
+car.materials[0].maps[.albedo].color = Color.white
+car.materials[0].maps[.metalness].value = 1.0
+car.materials[0].maps[.roughness].value = 0.0
+car.materials[0].maps[.occlusion].value = 1.0
+car.materials[0].maps[.emission].color = Color(r: 255, g: 162, b: 0, a: 255)
 
 // Setup materials[0].maps default textures
-car.materials[0].maps[Int(MaterialMapIndex.albedo.rawValue)].texture = LoadTexture(resourcePath("old_car_d.png"))
-car.materials[0].maps[Int(MaterialMapIndex.metalness.rawValue)].texture = LoadTexture(resourcePath("old_car_mra.png"))
-car.materials[0].maps[Int(MaterialMapIndex.normal.rawValue)].texture = LoadTexture(resourcePath("old_car_n.png"))
-car.materials[0].maps[Int(MaterialMapIndex.emission.rawValue)].texture = LoadTexture(resourcePath("old_car_e.png"))
+car.materials[0].maps[.albedo].texture = LoadTexture(resourcePath("old_car_d.png"))
+car.materials[0].maps[.metalness].texture = LoadTexture(resourcePath("old_car_mra.png"))
+car.materials[0].maps[.normal].texture = LoadTexture(resourcePath("old_car_n.png"))
+car.materials[0].maps[.emission].texture = LoadTexture(resourcePath("old_car_e.png"))
 
 // Load floor model mesh and assign material parameters
 // NOTE: A basic plane shape can be generated instead of being loaded from a model file
@@ -163,15 +163,15 @@ var floor: Model = LoadModel(resourcePath("models/plane.glb"))
 // Assign material shader for our floor model, same PBR shader
 floor.materials[0].shader = shader
 
-floor.materials[0].maps[Int(MaterialMapIndex.albedo.rawValue)].color = Color.white
-floor.materials[0].maps[Int(MaterialMapIndex.metalness.rawValue)].value = 0.8
-floor.materials[0].maps[Int(MaterialMapIndex.roughness.rawValue)].value = 0.1
-floor.materials[0].maps[Int(MaterialMapIndex.occlusion.rawValue)].value = 1.0
-floor.materials[0].maps[Int(MaterialMapIndex.emission.rawValue)].color = Color.black
+floor.materials[0].maps[.albedo].color = Color.white
+floor.materials[0].maps[.metalness].value = 0.8
+floor.materials[0].maps[.roughness].value = 0.1
+floor.materials[0].maps[.occlusion].value = 1.0
+floor.materials[0].maps[.emission].color = Color.black
 
-floor.materials[0].maps[Int(MaterialMapIndex.albedo.rawValue)].texture = LoadTexture(resourcePath("road_a.png"))
-floor.materials[0].maps[Int(MaterialMapIndex.metalness.rawValue)].texture = LoadTexture(resourcePath("road_mra.png"))
-floor.materials[0].maps[Int(MaterialMapIndex.normal.rawValue)].texture = LoadTexture(resourcePath("road_n.png"))
+floor.materials[0].maps[.albedo].texture = LoadTexture(resourcePath("road_a.png"))
+floor.materials[0].maps[.metalness].texture = LoadTexture(resourcePath("road_mra.png"))
+floor.materials[0].maps[.normal].texture = LoadTexture(resourcePath("road_n.png"))
 
 // Models texture tiling parameter can be stored in the Material struct if required (CURRENTLY NOT USED)
 // NOTE: Material.params[4] are available for generic parameters storage (float)
@@ -204,7 +204,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 
     // Update the shader with the camera view vector (points towards { 0.0f, 0.0f, 0.0f })
     let cameraPos: [Float] = [camera.position.x, camera.position.y, camera.position.z]
-    SetShaderValue(shader, Int(shader.locs[Int(ShaderLocationIndex.vectorView.rawValue)]), cameraPos, .vec3)
+    SetShaderValue(shader, shader[.vectorView], cameraPos, .vec3)
 
     // Check key inputs to enable/disable lights
     if IsKeyPressed(.one) { lights[2].enabled = !lights[2].enabled }
@@ -226,25 +226,25 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 
             // Set floor model texture tiling and emissive color parameters on shader
             SetShaderValue(shader, textureTilingLoc, &floorTextureTiling, .vec2)
-            var floorEmissiveColor: Vector4 = ColorNormalize(floor.materials[0].maps[Int(MaterialMapIndex.emission.rawValue)].color)
+            var floorEmissiveColor: Vector4 = ColorNormalize(floor.materials[0].maps[.emission].color)
             SetShaderValue(shader, emissiveColorLoc, &floorEmissiveColor, .vec4)
 
             // Set floor metallic and roughness values
-            SetShaderValue(shader, metallicValueLoc, &floor.materials[0].maps[Int(MaterialMapIndex.metalness.rawValue)].value, .float)
-            SetShaderValue(shader, roughnessValueLoc, &floor.materials[0].maps[Int(MaterialMapIndex.roughness.rawValue)].value, .float)
+            SetShaderValue(shader, metallicValueLoc, &floor.materials[0].maps[.metalness].value, .float)
+            SetShaderValue(shader, roughnessValueLoc, &floor.materials[0].maps[.roughness].value, .float)
 
             DrawModel(floor, Vector3(x: 0.0, y: 0.0, z: 0.0), 5.0, .white)  // Draw floor model
 
             // Set old car model texture tiling, emissive color and emissive intensity parameters on shader
             SetShaderValue(shader, textureTilingLoc, &carTextureTiling, .vec2)
-            var carEmissiveColor: Vector4 = ColorNormalize(car.materials[0].maps[Int(MaterialMapIndex.emission.rawValue)].color)
+            var carEmissiveColor: Vector4 = ColorNormalize(car.materials[0].maps[.emission].color)
             SetShaderValue(shader, emissiveColorLoc, &carEmissiveColor, .vec4)
             var emissiveIntensity: Float = 0.01
             SetShaderValue(shader, emissiveIntensityLoc, &emissiveIntensity, .float)
 
             // Set old car metallic and roughness values
-            SetShaderValue(shader, metallicValueLoc, &car.materials[0].maps[Int(MaterialMapIndex.metalness.rawValue)].value, .float)
-            SetShaderValue(shader, roughnessValueLoc, &car.materials[0].maps[Int(MaterialMapIndex.roughness.rawValue)].value, .float)
+            SetShaderValue(shader, metallicValueLoc, &car.materials[0].maps[.metalness].value, .float)
+            SetShaderValue(shader, roughnessValueLoc, &car.materials[0].maps[.roughness].value, .float)
 
             DrawModel(car, Vector3(x: 0.0, y: 0.0, z: 0.0), 0.25, .white)  // Draw car model
 

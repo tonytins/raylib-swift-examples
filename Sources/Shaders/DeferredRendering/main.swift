@@ -173,7 +173,7 @@ let cube: Model = LoadModelFromMesh(GenMeshCube(2.0, 2.0, 2.0))
 let gbufferShader: Shader = LoadShader(resourcePath("shaders/glsl\(GLSL_VERSION)/gbuffer.vs"), resourcePath("shaders/glsl\(GLSL_VERSION)/gbuffer.fs"))
 
 let deferredShader: Shader = LoadShader(resourcePath("shaders/glsl\(GLSL_VERSION)/deferred_shading.vs"), resourcePath("shaders/glsl\(GLSL_VERSION)/deferred_shading.fs"))
-deferredShader.locs[Int(ShaderLocationIndex.vectorView.rawValue)] = Int32(GetShaderLocation(deferredShader, "viewPosition"))
+deferredShader[.vectorView] = GetShaderLocation(deferredShader, "viewPosition")
 
 // Initialize the G-buffer
 var gBuffer = GBuffer()
@@ -266,7 +266,7 @@ while !WindowShouldClose() {
 
     // Update the shader with the camera view vector (points towards { 0.0f, 0.0f, 0.0f })
     let cameraPos: [Float] = [camera.position.x, camera.position.y, camera.position.z]
-    SetShaderValue(deferredShader, Int(deferredShader.locs[Int(ShaderLocationIndex.vectorView.rawValue)]), cameraPos, .vec3)
+    SetShaderValue(deferredShader, deferredShader[.vectorView], cameraPos, .vec3)
 
     // Check key inputs to enable/disable lights
     if IsKeyPressed(.y) { lights[0].enabled = !lights[0].enabled }

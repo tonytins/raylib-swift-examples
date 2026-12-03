@@ -65,9 +65,6 @@ let FX_BLUR = 11
 //------------------------------------------------------------------------------------
 let postproShaderText: [String] = ["GRAYSCALE", "POSTERIZATION", "DREAM_VISION", "PIXELIZER", "CROSS_HATCHING", "CROSS_STITCHING", "PREDATOR_VIEW", "SCANLINES", "FISHEYE", "SOBEL", "BLOOM", "BLUR"]  //"FXAA"
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -87,7 +84,7 @@ camera.projection = .perspective  // Camera projection type
 
 let model: Model = LoadModel(resourcePath("models/church.obj"))  // Load OBJ model
 let texture: Texture2D = LoadTexture(resourcePath("models/church_diffuse.png"))  // Load model texture (diffuse map)
-model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture  // Set model diffuse texture
+model.materials[0].maps[.diffuse].texture = texture  // Set model diffuse texture
 
 let position = Vector3(x: 0.0, y: 0.0, z: 0.0)  // Set model position
 

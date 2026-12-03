@@ -59,7 +59,7 @@ camera.up = Vector3(x: 0.0, y: 1.0, z: 0.0)
 camera.fovy = 45.0
 
 let shadowShader: Shader = LoadShader(resourcePath("shaders/glsl\(GLSL_VERSION)/shadowmap.vs"), resourcePath("shaders/glsl\(GLSL_VERSION)/shadowmap.fs"))
-shadowShader.locs[Int(ShaderLocationIndex.vectorView.rawValue)] = Int32(GetShaderLocation(shadowShader, "viewPos"))
+shadowShader[.vectorView] = GetShaderLocation(shadowShader, "viewPos")
 
 var lightDir: Vector3 = Vector3Normalize(Vector3(x: 0.35, y: -1.0, z: -0.35))
 let lightColor = Color.white
@@ -115,7 +115,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
     let deltaTime: Float = GetFrameTime()
 
     var cameraPos: Vector3 = camera.position
-    SetShaderValue(shadowShader, Int(shadowShader.locs[Int(ShaderLocationIndex.vectorView.rawValue)]), &cameraPos, .vec3)
+    SetShaderValue(shadowShader, shadowShader[.vectorView], &cameraPos, .vec3)
     UpdateCamera(&camera, .orbital)
 
     frameCounter += 1

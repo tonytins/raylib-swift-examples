@@ -32,10 +32,6 @@ func resourcePath(_ name: String) -> String {
     return url.path
 }
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-// A material's maps are a C array, indexed by the enum's raw value
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 // C redefines FLT_MAX as a literal; Swift has the value built in
 let FLT_MAX = Float.greatestFiniteMagnitude  // Maximum value of a float, from bit pattern 01111111011111111111111111111111
 
@@ -58,7 +54,7 @@ var ray = Ray()  // Picking ray
 
 let tower: Model = LoadModel(resourcePath("models/obj/turret.obj"))  // Load OBJ model
 let texture: Texture2D = LoadTexture(resourcePath("models/obj/turret_diffuse.png"))  // Load model texture
-tower.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture  // Set model diffuse texture
+tower.materials[0].maps[.diffuse].texture = texture  // Set model diffuse texture
 
 let towerPos = Vector3(x: 0.0, y: 0.0, z: 0.0)  // Set model position
 let towerBBox: BoundingBox = GetMeshBoundingBox(tower.meshes[0])  // Get mesh bounding box

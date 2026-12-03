@@ -32,10 +32,6 @@ func resourcePath(_ name: String) -> String {
     return url.path
 }
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-// A material's maps are a C array, indexed by the enum's raw value
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -56,7 +52,7 @@ let texture: Texture2D = LoadTexture(resourcePath("models/obj/plane_diffuse.png"
 
 SetTextureWrap(texture, .repeat)  // Force Repeat to avoid issue on Web version
 
-model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture  // Set map diffuse texture
+model.materials[0].maps[.diffuse].texture = texture  // Set map diffuse texture
 
 var pitch: Float = 0.0
 var roll: Float = 0.0

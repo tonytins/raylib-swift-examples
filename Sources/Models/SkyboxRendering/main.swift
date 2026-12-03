@@ -88,14 +88,14 @@ if useHDR {
     // NOTE 1: New texture is generated rendering to texture, shader calculates the sphere->cube coordinates mapping
     // NOTE 2: It seems on some Android devices WebGL, fbo does not properly support a FLOAT-based attachment,
     // despite texture can be successfully created.. so using PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 instead of PIXELFORMAT_UNCOMPRESSED_R32G32B32A32
-    skybox.materials[0].maps[Int(MaterialMapIndex.cubemap.rawValue)].texture = GenTextureCubemap(shdrCubemap, panorama, 1024, .uncompressedR8g8b8a8)
+    skybox.materials[0].maps[.cubemap].texture = GenTextureCubemap(shdrCubemap, panorama, 1024, .uncompressedR8g8b8a8)
 
     UnloadTexture(panorama)  // Texture not required anymore, cubemap already generated
 } else {
     // TODO: WARNING: On PLATFORM_WEB it requires a big amount of memory to process input image
     // and generate the required cubemap image to be passed to rlLoadTextureCubemap()
     let image: Image = LoadImage(resourcePath("skybox.png"))
-    skybox.materials[0].maps[Int(MaterialMapIndex.cubemap.rawValue)].texture = LoadTextureCubemap(image, .autoDetect)
+    skybox.materials[0].maps[.cubemap].texture = LoadTextureCubemap(image, .autoDetect)
     UnloadImage(image)
 }
 
@@ -117,19 +117,19 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
         if droppedFiles.count == 1 {  // Only support one file dropped
             if IsFileExtension(droppedFiles.paths[0], ".png;.jpg;.hdr;.bmp;.tga") {
                 // Unload current cubemap texture to load new one
-                UnloadTexture(skybox.materials[0].maps[Int(MaterialMapIndex.cubemap.rawValue)].texture)
+                UnloadTexture(skybox.materials[0].maps[.cubemap].texture)
 
                 if useHDR {
                     // Load HDR panorama (sphere) texture
                     let panorama: Texture2D = LoadTexture(droppedFiles.paths[0])
 
                     // Generate cubemap from panorama texture
-                    skybox.materials[0].maps[Int(MaterialMapIndex.cubemap.rawValue)].texture = GenTextureCubemap(shdrCubemap, panorama, 1024, .uncompressedR8g8b8a8)
+                    skybox.materials[0].maps[.cubemap].texture = GenTextureCubemap(shdrCubemap, panorama, 1024, .uncompressedR8g8b8a8)
 
                     UnloadTexture(panorama)  // Texture not required anymore, cubemap already generated
                 } else {
                     let image: Image = LoadImage(droppedFiles.paths[0])
-                    skybox.materials[0].maps[Int(MaterialMapIndex.cubemap.rawValue)].texture = LoadTextureCubemap(image, .autoDetect)
+                    skybox.materials[0].maps[.cubemap].texture = LoadTextureCubemap(image, .autoDetect)
                     UnloadImage(image)
                 }
 
@@ -172,7 +172,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 // De-Initialization
 //--------------------------------------------------------------------------------------
 UnloadShader(skybox.materials[0].shader)
-UnloadTexture(skybox.materials[0].maps[Int(MaterialMapIndex.cubemap.rawValue)].texture)
+UnloadTexture(skybox.materials[0].maps[.cubemap].texture)
 
 UnloadModel(skybox)  // Unload skybox model
 
@@ -210,7 +210,7 @@ func GenTextureCubemap(_ shader: Shader, _ panorama: Texture2D, _ size: Int, _ f
 
     // Define projection matrix and send it to shader
     let matFboProjection: Matrix = MatrixPerspective(Double(90.0*DEG2RAD), 1.0, rlGetCullDistanceNear(), rlGetCullDistanceFar())
-    rlSetUniformMatrix(shader.locs[Int(ShaderLocationIndex.matrixProjection.rawValue)], matFboProjection)
+    rlSetUniformMatrix(Int32(shader[.matrixProjection]), matFboProjection)
 
     // Define view matrix for every side of the cubemap
     let fboViews: [Matrix] = [
@@ -230,7 +230,7 @@ func GenTextureCubemap(_ shader: Shader, _ panorama: Texture2D, _ size: Int, _ f
 
     for i in 0..<6 {
         // Set the view matrix for the current cube face
-        rlSetUniformMatrix(shader.locs[Int(ShaderLocationIndex.matrixView.rawValue)], fboViews[i])
+        rlSetUniformMatrix(Int32(shader[.matrixView]), fboViews[i])
 
         // Select the current cubemap face attachment for the fbo
         // WARNING: This function by default enables->attach->disables fbo!!!

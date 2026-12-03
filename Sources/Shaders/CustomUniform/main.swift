@@ -42,9 +42,6 @@ func resourcePath(_ name: String) -> String {
 // only, so only the glsl330 shaders are copied.
 let GLSL_VERSION = 330
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -64,7 +61,7 @@ camera.projection = .perspective  // Camera projection type
 
 let model: Model = LoadModel(resourcePath("models/barracks.obj"))  // Load OBJ model
 let texture: Texture2D = LoadTexture(resourcePath("models/barracks_diffuse.png"))  // Load model texture (diffuse map)
-model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture  // Set model diffuse texture
+model.materials[0].maps[.diffuse].texture = texture  // Set model diffuse texture
 
 let position = Vector3(x: 0.0, y: 0.0, z: 0.0)  // Set model position
 

@@ -20,10 +20,6 @@
 
 import Raylib
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-// A material's maps are a C array, indexed by the enum's raw value
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 let WORLD_SIZE = 8  // Size of our voxel world (8x8x8 cubes)
 
 // Initialization
@@ -46,7 +42,7 @@ camera.projection = .perspective  // Camera projection type
 // Create a cube model
 let cubeMesh: Mesh = GenMeshCube(1.0, 1.0, 1.0)  // Create a unit cube mesh
 let cubeModel: Model = LoadModelFromMesh(cubeMesh)  // Convert mesh to a model
-cubeModel.materials[0].maps[MATERIAL_MAP_DIFFUSE].color = .beige
+cubeModel.materials[0].maps[.diffuse].color = .beige
 
 // Initialize voxel world - fill with voxels
 var voxels = Array(repeating: Array(repeating: Array(repeating: false, count: WORLD_SIZE), count: WORLD_SIZE), count: WORLD_SIZE)

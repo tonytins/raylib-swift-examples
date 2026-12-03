@@ -18,10 +18,6 @@
 
 import Raylib
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-// A material's maps are a C array, indexed by the enum's raw value
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 let NUM_MODELS = 9  // Parametric 3d shapes to generate
 
 // Initialization
@@ -51,7 +47,7 @@ models[8] = LoadModelFromMesh(GenMeshCustom())
 // NOTE: Generated meshes could be exported using ExportMesh()
 
 // Set checked texture as default diffuse component for all models material
-for i in 0..<NUM_MODELS { models[i].materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture }
+for i in 0..<NUM_MODELS { models[i].materials[0].maps[.diffuse].texture = texture }
 
 // Define the camera to look into our 3d world
 var camera = Camera(position: Vector3(x: 5.0, y: 5.0, z: 5.0), target: Vector3(x: 0.0, y: 0.0, z: 0.0), up: Vector3(x: 0.0, y: 1.0, z: 0.0), fovy: 45.0, projection: .perspective)

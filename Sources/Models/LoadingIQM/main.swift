@@ -36,10 +36,6 @@ func resourcePath(_ name: String) -> String {
     return url.path
 }
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-// A material's maps are a C array, indexed by the enum's raw value
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -57,7 +53,7 @@ camera.projection = .perspective  // Camera mode type
 
 let model: Model = LoadModel(resourcePath("models/iqm/guy.iqm"))  // Load the animated model mesh and basic data
 let texture: Texture2D = LoadTexture(resourcePath("models/iqm/guytex.png"))  // Load model texture and set material
-SetMaterialTexture(&model.materials[0], MATERIAL_MAP_DIFFUSE, texture)  // Set model material map texture
+SetMaterialTexture(&model.materials[0], .diffuse, texture)  // Set model material map texture
 let position = Vector3(x: 0.0, y: 0.0, z: 0.0)  // Set model position
 
 // Load animation data

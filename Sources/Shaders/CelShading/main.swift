@@ -139,7 +139,7 @@ let model: Model = LoadModel(resourcePath("models/old_car_new.glb"))
 
 // Load cel shader
 let celShader: Shader = LoadShader(resourcePath("shaders/glsl\(GLSL_VERSION)/cel.vs"), resourcePath("shaders/glsl\(GLSL_VERSION)/cel.fs"))
-celShader.locs[Int(ShaderLocationIndex.vectorView.rawValue)] = Int32(GetShaderLocation(celShader, "viewPos"))
+celShader[.vectorView] = GetShaderLocation(celShader, "viewPos")
 
 // Apply cel shader to model, keep copy of default shader
 let defaultShader: Shader = model.materials[0].shader
@@ -172,7 +172,7 @@ while !WindowShouldClose() {
     UpdateCamera(&camera, .orbital)
 
     let cameraPos: [Float] = [camera.position.x, camera.position.y, camera.position.z]
-    SetShaderValue(celShader, Int(celShader.locs[Int(ShaderLocationIndex.vectorView.rawValue)]), cameraPos, .vec3)
+    SetShaderValue(celShader, celShader[.vectorView], cameraPos, .vec3)
 
     // [Z] Toggle cel shading on/off
     if IsKeyPressed(.z) {

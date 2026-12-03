@@ -44,9 +44,6 @@ func resourcePath(_ name: String) -> String {
 // only, so only the glsl330 shaders are copied.
 let GLSL_VERSION = 330
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -78,15 +75,15 @@ let shader: Shader = LoadShader(nil, resourcePath("shaders/glsl\(GLSL_VERSION)/m
 
 // Load and apply the diffuse texture (colour map)
 let texDiffuse: Texture = LoadTexture(resourcePath("plasma.png"))
-model1.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texDiffuse
-model2.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texDiffuse
+model1.materials[0].maps[.diffuse].texture = texDiffuse
+model2.materials[0].maps[.diffuse].texture = texDiffuse
 
 // Using MATERIAL_MAP_EMISSION as a spare slot to use for 2nd texture
 // NOTE: Don't use MATERIAL_MAP_IRRADIANCE, MATERIAL_MAP_PREFILTER or  MATERIAL_MAP_CUBEMAP as they are bound as cube maps
 let texMask: Texture = LoadTexture(resourcePath("mask.png"))
-model1.materials[0].maps[Int(MaterialMapIndex.emission.rawValue)].texture = texMask
-model2.materials[0].maps[Int(MaterialMapIndex.emission.rawValue)].texture = texMask
-shader.locs[Int(ShaderLocationIndex.mapEmission.rawValue)] = Int32(GetShaderLocation(shader, "mask"))
+model1.materials[0].maps[.emission].texture = texMask
+model2.materials[0].maps[.emission].texture = texMask
+shader[.mapEmission] = GetShaderLocation(shader, "mask")
 
 // Frame is incremented each frame to animate the shader
 let shaderFrame: Int = GetShaderLocation(shader, "frame")

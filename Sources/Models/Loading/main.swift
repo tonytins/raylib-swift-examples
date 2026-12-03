@@ -43,10 +43,6 @@ func resourcePath(_ name: String) -> String {
     return url.path
 }
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-// A material's maps are a C array, indexed by the enum's raw value
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -64,7 +60,7 @@ camera.projection = .perspective  // Camera mode type
 
 var model: Model = LoadModel(resourcePath("models/obj/castle.obj"))  // Load model
 var texture: Texture2D = LoadTexture(resourcePath("models/obj/castle_diffuse.png"))  // Load model texture
-model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture  // Set map diffuse texture
+model.materials[0].maps[.diffuse].texture = texture  // Set map diffuse texture
 
 var position = Vector3(x: 0.0, y: 0.0, z: 0.0)  // Set model position
 
@@ -92,7 +88,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
             if IsFileExtension(droppedFiles.paths[0], ".obj") || IsFileExtension(droppedFiles.paths[0], ".gltf") || IsFileExtension(droppedFiles.paths[0], ".glb") || IsFileExtension(droppedFiles.paths[0], ".vox") || IsFileExtension(droppedFiles.paths[0], ".iqm") || IsFileExtension(droppedFiles.paths[0], ".m3d") {  // Model file formats supported
                 UnloadModel(model)  // Unload previous model
                 model = LoadModel(droppedFiles.paths[0])  // Load new model
-                model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture  // Set current map diffuse texture
+                model.materials[0].maps[.diffuse].texture = texture  // Set current map diffuse texture
 
                 bounds = GetMeshBoundingBox(model.meshes[0])
 
@@ -104,7 +100,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
                 // Unload current model texture and load new one
                 UnloadTexture(texture)
                 texture = LoadTexture(droppedFiles.paths[0])
-                model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture
+                model.materials[0].maps[.diffuse].texture = texture
             }
         }
 

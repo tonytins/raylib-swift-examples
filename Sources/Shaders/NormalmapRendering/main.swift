@@ -40,9 +40,6 @@ func resourcePath(_ name: String) -> String {
 // only, so only the glsl330 shaders are copied.
 let GLSL_VERSION = 330
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -62,8 +59,8 @@ camera.projection = .perspective
 let shader: Shader = LoadShader(resourcePath("shaders/glsl\(GLSL_VERSION)/normalmap.vs"), resourcePath("shaders/glsl\(GLSL_VERSION)/normalmap.fs"))
 
 // Get some required shader locations
-shader.locs[Int(ShaderLocationIndex.mapNormal.rawValue)] = Int32(GetShaderLocation(shader, "normalMap"))
-shader.locs[Int(ShaderLocationIndex.vectorView.rawValue)] = Int32(GetShaderLocation(shader, "viewPos"))
+shader[.mapNormal] = GetShaderLocation(shader, "normalMap")
+shader[.vectorView] = GetShaderLocation(shader, "viewPos")
 
 // NOTE: "matModel" location name is automatically assigned on shader loading,
 // no need to get the location again if using that uniform name
@@ -78,15 +75,15 @@ var plane: Model = LoadModel(resourcePath("models/plane.glb"))
 
 // Set the plane model's shader and texture maps
 plane.materials[0].shader = shader
-plane.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = LoadTexture(resourcePath("tiles_diffuse.png"))
-plane.materials[0].maps[Int(MaterialMapIndex.normal.rawValue)].texture = LoadTexture(resourcePath("tiles_normal.png"))
+plane.materials[0].maps[.diffuse].texture = LoadTexture(resourcePath("tiles_diffuse.png"))
+plane.materials[0].maps[.normal].texture = LoadTexture(resourcePath("tiles_normal.png"))
 
 // Generate Mipmaps and use TRILINEAR filtering to help with texture aliasing
-GenTextureMipmaps(&plane.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture)
-GenTextureMipmaps(&plane.materials[0].maps[Int(MaterialMapIndex.normal.rawValue)].texture)
+GenTextureMipmaps(&plane.materials[0].maps[.diffuse].texture)
+GenTextureMipmaps(&plane.materials[0].maps[.normal].texture)
 
-SetTextureFilter(plane.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture, .trilinear)
-SetTextureFilter(plane.materials[0].maps[Int(MaterialMapIndex.normal.rawValue)].texture, .trilinear)
+SetTextureFilter(plane.materials[0].maps[.diffuse].texture, .trilinear)
+SetTextureFilter(plane.materials[0].maps[.normal].texture, .trilinear)
 
 // Specular exponent AKA shininess of the material
 var specularExponent: Float = 8.0
@@ -128,7 +125,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
     SetShaderValue(shader, lightPosLoc, lightPos, .vec3)
 
     let camPos: [Float] = [camera.position.x, camera.position.y, camera.position.z]
-    SetShaderValue(shader, Int(shader.locs[Int(ShaderLocationIndex.vectorView.rawValue)]), camPos, .vec3)
+    SetShaderValue(shader, shader[.vectorView], camPos, .vec3)
 
     SetShaderValue(shader, specularExponentLoc, &specularExponent, .float)
 
@@ -175,8 +172,8 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 //--------------------------------------------------------------------------------------
 UnloadShader(shader)
 // C leaves the plane's two textures loaded; UnloadModel() doesn't unload textures
-UnloadTexture(plane.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture)
-UnloadTexture(plane.materials[0].maps[Int(MaterialMapIndex.normal.rawValue)].texture)
+UnloadTexture(plane.materials[0].maps[.diffuse].texture)
+UnloadTexture(plane.materials[0].maps[.normal].texture)
 UnloadModel(plane)
 
 CloseWindow()  // Close window and OpenGL context

@@ -292,7 +292,7 @@ with an example that shows each one.
 | `int frames; LoadImageAnim(path, &frames)` | `var frames: Int32 = 0`: a C `int *` takes a pointer to an `Int32` | `gif-player`, `loading-gltf` |
 | `(unsigned char *)image.data + offset` | `image.data + offset`: the raw pointer adds a byte offset directly | `gif-player` |
 | `MatrixPerspective(fovy*DEG2RAD, aspect, near, far)` | `Double(...)` around each argument: raymath takes `double` there, not `float` | `framebuffer-rendering` |
-| `model.materials[0].maps[MATERIAL_MAP_DIFFUSE]` | The same, with `let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)` at the top: the C name is a macro for another constant, which Swift can't see | `loading`, `mesh-generation` |
+| `model.materials[0].maps[MATERIAL_MAP_DIFFUSE]` | `model.materials[0].maps[.diffuse]`: raylib-swift's subscript takes the enum, and `.diffuse` is raylib's other name for `.albedo` | `loading`, `mesh-generation` |
 | `GetMouseRay(position, camera)` | `GetScreenToWorldRay(position, camera)`: `GetMouseRay` is a macro for it, kept for older code | `basic-voxel` |
 | `TextFormat("%s", anim.name)` on a `char name[32]` | `"\(anim.name)"`: raylib-swift reads the array as a `String`, and `bone.name` too | `loading-gltf`, `loading-iqm`, `bone-socket` |
 | `mesh.vertices = (float *)MemAlloc(...)` | Still `MemAlloc()`, bound to `Float`: raylib frees mesh data itself in `UnloadModel()`, so it can't be a Swift array | `mesh-generation` |
@@ -306,7 +306,7 @@ with an example that shows each one.
 | A builder that grows its own `MemAlloc()` buffers | A struct of Swift arrays, which grow by themselves and need no freeing | `decals` |
 | `break` inside an `if` inside a `switch` case | The same: an unlabeled `break` there leaves the `switch`, as in C | `decals` |
 | `LoadShader(0, path)` for the default vertex shader | `LoadShader(nil, path)`: the file names are C strings, and `nil` is the null pointer | `ascii-rendering`, `julia-set` |
-| `shader.locs[SHADER_LOC_VECTOR_VIEW] = GetShaderLocation(shader, "viewPos")` | `shader.locs[Int(ShaderLocationIndex.vectorView.rawValue)] = Int32(GetShaderLocation(shader, "viewPos"))`, and `Int(shader.locs[...])` to read one back: `locs` is a C `int *` | `basic-lighting`, `basic-pbr` |
+| `shader.locs[SHADER_LOC_VECTOR_VIEW] = GetShaderLocation(shader, "viewPos")` | `shader[.vectorView] = GetShaderLocation(shader, "viewPos")`, in `Int`; rlgl still takes `Int32(shader[.matrixView])` | `basic-lighting`, `basic-pbr`, `skybox-rendering` |
 | `int` values sent with `SHADER_UNIFORM_INT` | `Int32` values: the shader reads 4 bytes, and Swift's `Int` is 8. A C `bool` sent that way becomes `var enabled: Int32 = light.enabled ? 1 : 0` | `mandelbrot-set`, `normalmap-rendering` |
 | `SetShaderValue(shader, loc, &camera.position.x, SHADER_UNIFORM_VEC3)` | `&camera.position`: Swift may pass a pointer to a copy of the one `Float`, so pass the whole `Vector3` | `fog-rendering` |
 | `SetShaderValue(shader, loc, (float[4]){ 0.1f, 0.1f, 0.1f, 1.0f }, SHADER_UNIFORM_VEC4)` | `[0.1, 0.1, 0.1, 1.0] as [Float]`: an array passes as a pointer to its elements | `basic-lighting`, `mesh-instancing` |

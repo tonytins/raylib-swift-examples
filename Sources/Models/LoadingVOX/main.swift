@@ -170,7 +170,7 @@ var camerarot = Vector3()
 let shader: Shader = LoadShader(resourcePath("shaders/glsl\(GLSL_VERSION)/voxel_lighting.vs"), resourcePath("shaders/glsl\(GLSL_VERSION)/voxel_lighting.fs"))
 
 // Get some required shader locations
-shader.locs[Int(ShaderLocationIndex.vectorView.rawValue)] = Int32(GetShaderLocation(shader, "viewPos"))
+shader[.vectorView] = GetShaderLocation(shader, "viewPos")
 // NOTE: "matModel" location name is automatically assigned on shader loading,
 // no need to get the location again if using that uniform name
 //shader.locs[SHADER_LOC_MATRIX_MODEL] = GetShaderLocation(shader, "matModel");
@@ -227,7 +227,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
 
     // Update the shader with the camera view vector (points towards { 0.0f, 0.0f, 0.0f })
     let cameraPos: [Float] = [camera.position.x, camera.position.y, camera.position.z]
-    SetShaderValue(shader, Int(shader.locs[Int(ShaderLocationIndex.vectorView.rawValue)]), cameraPos, .vec3)
+    SetShaderValue(shader, shader[.vectorView], cameraPos, .vec3)
 
     // Update light values (actually, only enable/disable them)
     for i in 0..<MAX_LIGHTS { UpdateLightValues(shader, lights[i]) }

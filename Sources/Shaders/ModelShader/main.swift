@@ -42,9 +42,6 @@ func resourcePath(_ name: String) -> String {
 // only, so only the glsl330 shaders are copied.
 let GLSL_VERSION = 330
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -70,7 +67,7 @@ let texture: Texture2D = LoadTexture(resourcePath("models/watermill_diffuse.png"
 let shader: Shader = LoadShader(nil, resourcePath("shaders/glsl\(GLSL_VERSION)/grayscale.fs"))
 
 model.materials[0].shader = shader  // Set shader effect to 3d model
-model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture  // Bind texture to model
+model.materials[0].maps[.diffuse].texture = texture  // Bind texture to model
 
 let position = Vector3(x: 0.0, y: 0.0, z: 0.0)  // Set model position
 

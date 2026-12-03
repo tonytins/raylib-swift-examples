@@ -35,9 +35,6 @@ func resourcePath(_ name: String) -> String {
     return url.path
 }
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 let MAX_DECALS = 256
 
 //----------------------------------------------------------------------------------
@@ -71,7 +68,7 @@ let model: Model = LoadModel(resourcePath("models/obj/character.obj"))
 // Apply character skin
 let modelTexture: Texture2D = LoadTexture(resourcePath("models/obj/character_diffuse.png"))
 SetTextureFilter(modelTexture, .bilinear)
-model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = modelTexture
+model.materials[0].maps[.diffuse].texture = modelTexture
 
 let modelBBox: BoundingBox = GetMeshBoundingBox(model.meshes[0])  // Get mesh bounding box
 
@@ -100,8 +97,8 @@ let decalTexture: Texture = LoadTextureFromImage(decalImage)
 UnloadImage(decalImage)
 
 SetTextureFilter(decalTexture, .bilinear)
-decalMaterial.maps[MATERIAL_MAP_DIFFUSE].texture = decalTexture
-decalMaterial.maps[MATERIAL_MAP_DIFFUSE].color = .rayWhite
+decalMaterial.maps[.diffuse].texture = decalTexture
+decalMaterial.maps[.diffuse].color = .rayWhite
 
 var showModel = true
 // C keeps a fixed array of MAX_DECALS and a count; the array's count does both jobs here

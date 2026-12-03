@@ -96,8 +96,8 @@ var lightmap: RenderTexture = LoadRenderTexture(MAP_SIZE, MAP_SIZE)
 
 var material: Material = LoadMaterialDefault()
 material.shader = shader
-material.maps[Int(MaterialMapIndex.albedo.rawValue)].texture = texture
-material.maps[Int(MaterialMapIndex.metalness.rawValue)].texture = lightmap.texture
+material.maps[.albedo].texture = texture
+material.maps[.metalness].texture = lightmap.texture
 
 // Drawing to lightmap
 BeginTextureMode(lightmap)

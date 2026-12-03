@@ -121,9 +121,6 @@ func UpdateLightValues(_ shader: Shader, _ light: Light) {
 // only, so only the glsl330 shaders are copied.
 let GLSL_VERSION = 330
 
-// raylib's MATERIAL_MAP_DIFFUSE is a macro for MATERIAL_MAP_ALBEDO, which Swift can't see.
-let MATERIAL_MAP_DIFFUSE = Int(MaterialMapIndex.albedo.rawValue)
-
 // Initialization
 //--------------------------------------------------------------------------------------
 let screenWidth = 800
@@ -147,14 +144,14 @@ let modelC: Model = LoadModelFromMesh(GenMeshSphere(0.5, 32, 32))
 let texture: Texture = LoadTexture(resourcePath("texel_checker.png"))
 
 // Assign texture to default model material
-modelA.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture
-modelB.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture
-modelC.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = texture
+modelA.materials[0].maps[.diffuse].texture = texture
+modelB.materials[0].maps[.diffuse].texture = texture
+modelC.materials[0].maps[.diffuse].texture = texture
 
 // Load shader and set up some uniforms
 let shader: Shader = LoadShader(resourcePath("shaders/glsl\(GLSL_VERSION)/lighting.vs"), resourcePath("shaders/glsl\(GLSL_VERSION)/fog.fs"))
-shader.locs[Int(ShaderLocationIndex.matrixModel.rawValue)] = Int32(GetShaderLocation(shader, "matModel"))
-shader.locs[Int(ShaderLocationIndex.vectorView.rawValue)] = Int32(GetShaderLocation(shader, "viewPos"))
+shader[.matrixModel] = GetShaderLocation(shader, "matModel")
+shader[.vectorView] = GetShaderLocation(shader, "viewPos")
 
 // Ambient light level
 var ambient: Vector4 = Vector4(x: 0.2, y: 0.2, z: 0.2, w: 1.0)
@@ -205,7 +202,7 @@ while !WindowShouldClose() {  // Detect window close button or ESC key
     // Update the light shader with the camera view position
     // C passes &camera.position.x and reads three floats from it. In Swift, &camera.position.x
     // can point at a copy of that one Float, so this passes the whole Vector3 instead
-    SetShaderValue(shader, Int(shader.locs[Int(ShaderLocationIndex.vectorView.rawValue)]), &camera.position, .vec3)
+    SetShaderValue(shader, shader[.vectorView], &camera.position, .vec3)
     //----------------------------------------------------------------------------------
 
     // Draw
