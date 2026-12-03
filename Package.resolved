@@ -1,5 +1,5 @@
 {
-  "originHash" : "6480dde9feaf83a84fffc382471556a51b169fae5adfa95e1f927511dc99656b",
+  "originHash" : "f724d88c6b34e968cbed46449fcb6454245907ccfd4cab175975739fa7564d2e",
   "pins" : [
     {
       "identity" : "raylib-swift",
@@ -7,7 +7,7 @@
       "location" : "https://github.com/tonytins/raylib-swift",
       "state" : {
         "branch" : "main",
-        "revision" : "327cc078080f430124750d290e4c8221e3f7ea86"
+        "revision" : "fe6e26ed48a39fa8b8b58efa1e091ba2bb258c06"
       }
     }
   ],
