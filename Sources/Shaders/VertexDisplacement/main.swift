@@ -64,7 +64,6 @@ struct Light {
 var lightsCount = 0  // Current amount of created lights
 
 // Create a light and get shader locations
-@MainActor
 func CreateLight(_ type: LightType, _ position: Vector3, _ target: Vector3, _ color: Color, _ shader: Shader) -> Light {
     var light = Light()
 

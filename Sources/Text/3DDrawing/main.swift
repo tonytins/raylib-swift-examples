@@ -411,7 +411,6 @@ CloseWindow()  // Close window and OpenGL context
 // the bytes of a Swift String, with a terminator so reading one past the end gives 0.
 
 // Draw codepoint at specified position in 3D space
-@MainActor
 func DrawTextCodepoint3D(_ font: Font, _ codepoint: Int, _ position: Vector3, _ fontSize: Float, _ backface: Bool, _ tint: Color) {
     // Character index position in sprite font
     // NOTE: In case a codepoint is not available in the font, index returned points to '?'
@@ -478,7 +477,6 @@ func DrawTextCodepoint3D(_ font: Font, _ codepoint: Int, _ position: Vector3, _ 
 }
 
 // Draw a 2D text in 3D space
-@MainActor
 func DrawText3D(_ font: Font, _ text: String, _ position: Vector3, _ fontSize: Float, _ fontSpacing: Float, _ lineSpacing: Float, _ backface: Bool, _ tint: Color) {
     let bytes = Array(text.utf8CString)
     let length = bytes.count - 1  // Total length in bytes of the text, scanned by codepoints in loop
@@ -519,7 +517,6 @@ func DrawText3D(_ font: Font, _ text: String, _ position: Vector3, _ fontSize: F
 
 // Draw a 2D text in 3D space and wave the parts that start with `~~` and end with `~~`
 // This is a modified version of the original code by @Nighten found here https://github.com/NightenDushi/Raylib_DrawTextStyle
-@MainActor
 func DrawTextWave3D(_ font: Font, _ text: String, _ position: Vector3, _ fontSize: Float, _ fontSpacing: Float, _ lineSpacing: Float, _ backface: Bool, _ config: WaveTextConfig, _ time: Float, _ tint: Color) {
     let bytes = Array(text.utf8CString)
     let length = bytes.count - 1  // Total length in bytes of the text, scanned by codepoints in loop

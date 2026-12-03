@@ -292,7 +292,6 @@ CloseWindow()  // Close window and OpenGL context
 //----------------------------------------------------------------------------------
 // Create light with provided data
 // NOTE: It updated the global lightCount and it's limited to MAX_LIGHTS
-@MainActor
 func CreateLight(_ type: LightType, _ position: Vector3, _ target: Vector3, _ color: Color, _ intensity: Float, _ shader: Shader) -> Light {
     var light = Light()
 

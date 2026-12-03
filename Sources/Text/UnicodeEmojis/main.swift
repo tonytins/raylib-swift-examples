@@ -266,7 +266,6 @@ CloseWindow()  // Close window and OpenGL context
 //--------------------------------------------------------------------------------------
 
 // Fills the emoji array with random emoji (only those emojis present in fontEmoji)
-@MainActor
 func RandomizeEmoji() {
     selected = -1
     hovered = selected

@@ -53,29 +53,27 @@ var actionInputs = Array(repeating: ActionInput(), count: ActionType.allCases.co
 //----------------------------------------------------------------------------------
 // Module Functions Definition
 //----------------------------------------------------------------------------------
-// Top-level variables in main.swift belong to the main actor in Swift 6, so functions that
-// use them are marked @MainActor too.
 // Check action key/button pressed
 // NOTE: Combines key pressed and gamepad button pressed in one action
-@MainActor func IsActionPressed(_ action: ActionType) -> Bool {
+func IsActionPressed(_ action: ActionType) -> Bool {
     IsKeyPressed(actionInputs[action.rawValue].key) || IsGamepadButtonPressed(gamepadIndex, actionInputs[action.rawValue].button)
 }
 
 // Check action key/button released
 // NOTE: Combines key released and gamepad button released in one action
-@MainActor func IsActionReleased(_ action: ActionType) -> Bool {
+func IsActionReleased(_ action: ActionType) -> Bool {
     IsKeyReleased(actionInputs[action.rawValue].key) || IsGamepadButtonReleased(gamepadIndex, actionInputs[action.rawValue].button)
 }
 
 // Check action key/button down
 // NOTE: Combines key down and gamepad button down in one action
-@MainActor func IsActionDown(_ action: ActionType) -> Bool {
+func IsActionDown(_ action: ActionType) -> Bool {
     IsKeyDown(actionInputs[action.rawValue].key) || IsGamepadButtonDown(gamepadIndex, actionInputs[action.rawValue].button)
 }
 
 // Set the "default" keyset
 // NOTE: Here WASD and gamepad buttons on the left side for movement
-@MainActor func SetActionsDefault() {
+func SetActionsDefault() {
     actionInputs[ActionType.up.rawValue].key = .w
     actionInputs[ActionType.down.rawValue].key = .s
     actionInputs[ActionType.left.rawValue].key = .a
@@ -91,7 +89,7 @@ var actionInputs = Array(repeating: ActionInput(), count: ActionType.allCases.co
 
 // Set the "alternate" keyset
 // NOTE: Here cursor keys and gamepad buttons on the right side for movement
-@MainActor func SetActionsCursor() {
+func SetActionsCursor() {
     actionInputs[ActionType.up.rawValue].key = .up
     actionInputs[ActionType.down.rawValue].key = .down
     actionInputs[ActionType.left.rawValue].key = .left

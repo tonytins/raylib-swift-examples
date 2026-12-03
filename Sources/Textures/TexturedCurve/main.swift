@@ -53,7 +53,6 @@ var curveEndPositionTangent = Vector2()
 enum CurvePoint { case start, startTangent, end, endTangent }
 var curveSelectedPoint: CurvePoint? = nil
 
-@MainActor
 func MoveCurvePoint(_ point: CurvePoint, by delta: Vector2) {
     switch point {
     case .start: curveStartPosition = Vector2Add(curveStartPosition, delta)
@@ -170,7 +169,6 @@ CloseWindow()  // Close window and OpenGL context
 // Module Functions Definition
 //----------------------------------------------------------------------------------
 // Draw textured curve using Spline Cubic Bezier
-@MainActor
 func DrawTexturedCurve() {
     let step: Float = 1.0/Float(curveSegments)
 

@@ -119,12 +119,10 @@ func UpdateCameraCenterSmoothFollow(_ camera: inout Camera2D, _ player: Player, 
 }
 
 // C keeps this state in static locals, which live between calls. Swift functions have no
-// static locals, so they're globals. Top-level variables belong to the main actor in
-// Swift 6, so the function that uses them is @MainActor too.
+// static locals, so they're globals.
 var eveningOut = false
 var evenOutTarget: Float = 0
 
-@MainActor
 func UpdateCameraEvenOutOnLanding(_ camera: inout Camera2D, _ player: Player, _ envItems: [EnvItem], _ delta: Float, _ width: Int, _ height: Int) {
     let evenOutSpeed: Float = 700
 

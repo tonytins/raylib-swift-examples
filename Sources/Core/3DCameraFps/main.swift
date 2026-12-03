@@ -65,8 +65,6 @@ var lean = Vector2()
 //----------------------------------------------------------------------------------
 // Module Functions Definition
 //----------------------------------------------------------------------------------
-// Top-level variables in main.swift belong to the main actor in Swift 6, so functions that
-// use them are marked @MainActor too.
 
 // Update body considering current world state
 // C takes a pointer to the body; inout lets the function change the caller's body.
@@ -130,7 +128,6 @@ func UpdateBody(_ body: inout Body, _ rot: Float, _ side: Int, _ forward: Int, _
 }
 
 // Update camera for FPS behaviour
-@MainActor
 func UpdateCameraFPS(_ camera: inout Camera) {
     let up = Vector3(x: 0.0, y: 1.0, z: 0.0)
     let targetOffset = Vector3(x: 0.0, y: 0.0, z: -1.0)

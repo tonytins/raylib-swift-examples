@@ -52,21 +52,17 @@ var turtleStack: [TurtleState] = []
 //----------------------------------------------------------------------------------
 // Module Functions Definition
 //----------------------------------------------------------------------------------
-// Top-level variables in main.swift belong to the main actor in Swift 6, so functions that
-// use them are marked @MainActor too.
 //
 // C's stack is a fixed array with a top index; a Swift array's append() and popLast() do
 // the same, and C's size limit is kept.
 
 // Push turtle state for next step
-@MainActor
 func PushTurtleState(_ state: TurtleState) {
     if turtleStack.count < TURTLE_STACK_MAX_SIZE { turtleStack.append(state) }
     else { TraceLog(.warning, "TURTLE STACK OVERFLOW!") }
 }
 
 // Pop turtle state step
-@MainActor
 func PopTurtleState() -> TurtleState {
     if let state = turtleStack.popLast() { return state }
     else { TraceLog(.warning, "TURTLE STACK UNDERFLOW!") }
@@ -109,7 +105,6 @@ func BuildProductionStep(_ ls: inout PenroseLSystem) {
 }
 
 // Draw penrose tile lines
-@MainActor
 func DrawPenroseLSystem(_ ls: inout PenroseLSystem) {
     let screenCenter = Vector2(x: Float(GetScreenWidth())/2.0, y: Float(GetScreenHeight())/2.0)
 

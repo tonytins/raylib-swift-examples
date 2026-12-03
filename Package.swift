@@ -1,4 +1,4 @@
-// swift-tools-version: 6.1
+// swift-tools-version: 6.2
 
 import PackageDescription
 
@@ -290,7 +290,10 @@ let package = Package(
             name: targetName(example.path),
             dependencies: [.product(name: "Raylib", package: "raylib-swift")],
             path: example.path,
-            resources: examplesWithResources.contains(example.path) ? [.copy("resources")] : nil
+            resources: examplesWithResources.contains(example.path) ? [.copy("resources")] : nil,
+            // raylib-swift puts drawing, input and the window on the main actor. An example
+            // is a main-thread program, so its functions and types are on it by default.
+            swiftSettings: [.defaultIsolation(MainActor.self)]
         )
     }
 )

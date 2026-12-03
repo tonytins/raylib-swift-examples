@@ -21,8 +21,9 @@ one keeps its prefix: `textures_logo_raylib` is `textures-logo-raylib`, next to 
 `logo-raylib`. The source is in `Sources/<Category>/<Name>/`.
 
 raylib-swift's [requirements](https://github.com/tonytins/raylib-swift#requirements)
-apply: Swift 6.1 or later, macOS 15 or later on a Mac, and on Linux the X11 and GL
-development headers.
+apply: macOS 15 or later on a Mac, and on Linux the X11 and GL development headers. The
+examples need Swift 6.2 or later, one release past raylib-swift, for their main-actor
+default.
 
 A few examples depend on the platform or write files:
 
@@ -269,7 +270,7 @@ with an example that shows each one.
 | `int key = GetCharPressed(); while (key > 0) { ...; key = GetCharPressed(); }` | `while let key = GetCharPressed() { ... }`: it returns `Unicode.Scalar?`, `nil` once the queue is empty; `GetKeyPressed()` returns `KeyboardKey?` the same way | `input-box`, `keyboard-testbed` |
 | `TextCopy(filePaths[i], droppedFiles.paths[i])` | `for path in droppedFiles.strings`: copies that outlive `UnloadDroppedFiles` | `drop-files` |
 | `void UpdatePlayer(Player *player)`, called with `&player` | `func UpdatePlayer(_ player: inout Player)`, called with `&player` | `2d-camera-platformer`, `digital-clock` |
-| `static` globals that functions read and write | Top-level `var`s, with `@MainActor` on the functions that use them: Swift 6 puts `main.swift`'s top-level variables on the main actor | `input-actions`, `3d-camera-fps` |
+| `static` globals that functions read and write | Top-level `var`s. Every example's functions and types are on the main actor by default (`defaultIsolation` in `Package.swift`), like `main.swift`'s top-level code and variables | `input-actions`, `3d-camera-fps` |
 | A `static` local that keeps its value between calls | A global `var` next to the function, since Swift functions have no static locals | `2d-camera-platformer` |
 | An array of function pointers | An array of functions, `[(inout Camera2D, ...) -> Void]` | `2d-camera-platformer` |
 | `memcmp()` and `memcpy()` on structs | `==` on an `Equatable` struct, and plain assignment | `undo-redo` |
